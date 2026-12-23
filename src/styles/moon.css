@@ -58,3 +58,10 @@
 .moon-calendar-caption{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
 .moon-calendar-caption #moonCalendarTime{font-weight:600;color:#a9c5ff}
 @media(max-width:700px){.moon-time-field{flex:1 1 125px}.moon-calendar-caption{display:block}.moon-calendar-caption p{margin-bottom:8px}}
+
+/* Keep the cycle angle close to the phase name, without crowding the chart. */
+.moon-cycle-angle{margin:14px auto 0;padding-top:12px;border-top:1px solid #29374f;max-width:530px}
+.moon-cycle-value{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:5px}
+.moon-cycle-value span{font-size:14px;color:#aebfdb}
+.moon-cycle-value strong{font-size:21px;color:#a9c5ff;font-variant-numeric:tabular-nums}
+.moon-phase-label .moon-cycle-angle p{font-size:13px;line-height:1.55;margin:4px auto;color:#aebed5}
