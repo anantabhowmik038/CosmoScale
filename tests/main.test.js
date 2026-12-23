@@ -15,3 +15,18 @@ test('Main entrypoint initializes every feature and updates both language modes'
   assert(dom.get('galaxyCards').innerHTML.includes('Andromeda'));
   moonTracker.dispose();
 });
+
+test('Language changes preserve the visible section anchor',async()=>{
+  const {visibleAnchor,scrollDelta}=await import('../src/i18n/layout.js');
+  const element=(top,bottom)=>({isConnected:true,rect:{top,bottom},getBoundingClientRect(){return this.rect}});
+  const section=element(-400,1200),panel=element(-45,450),next=element(460,800);
+  const anchor=visibleAnchor([section,panel,next],90);
+  assert.equal(anchor.element,panel);
+  panel.rect.top=-115;
+  assert.equal(scrollDelta(anchor),-70);
+  panel.isConnected=false;
+  assert.equal(scrollDelta(anchor),0);
+  assert.equal(visibleAnchor([next],90),null);
+  const heading=element(145,250);
+  assert.equal(visibleAnchor([section,heading],90).element,heading);
+});
