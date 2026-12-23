@@ -6,4 +6,4 @@ export const LOCATIONS = [
   { id:'rajshahi', en:'Rajshahi', bn:'রাজশাহী', latitude:24.3636, longitude:88.6241 },
   { id:'khulna', en:'Khulna', bn:'খুলনা', latitude:22.8456, longitude:89.5403 }
 ];
-export const TIME_ZONE='Etc/GMT-6';
+export { TIME_ZONE } from '../../shared/bangladesh-time.js';
