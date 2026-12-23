@@ -127,24 +127,53 @@ test('Moon illumination trend labels match the phase in both languages', () => {
   });
 
   const cases = [
-    ['2026-12-09', 'Near minimum illumination', 'আলোকিত অংশ প্রায় সর্বনিম্ন'],
+    ['2026-12-09', 'Minimum illumination phase', 'আলোকিত অংশ সর্বনিম্ন পর্যায়ে'],
     ['2026-12-13', 'Waxing', 'আলোকিত অংশ বাড়ছে'],
-    ['2026-12-24', 'Near maximum illumination', 'আলোকিত অংশ প্রায় সর্বোচ্চ'],
+    ['2026-12-24', 'Maximum illumination phase', 'আলোকিত অংশ সর্বোচ্চ পর্যায়ে'],
     ['2026-12-27', 'Waning', 'আলোকিত অংশ কমছে']
   ];
 
   for (const [date, en, bn] of cases) {
     dom.get('moonDate').value = date;
     dom.get('moonDate').listeners.change();
-
     dom.doc.documentElement.lang = 'en';
     dom.mutation();
     assert.equal(dom.get('moonTrend').textContent, en);
-
     dom.doc.documentElement.lang = 'bn';
     dom.mutation();
     assert.equal(dom.get('moonTrend').textContent, bn);
   }
 
+  tracker.dispose();
+});
+
+test('Moon calendar and main panel use identical illumination precision', () => {
+  const dom = installMockDOM();
+  const tracker = createMoonTracker({
+    clock: () => new Date('2027-01-22T22:48:00Z'),
+    schedule: false
+  });
+  assert.equal(dom.get('moonIllum').textContent, '99.7%');
+  assert(dom.get('moonCalendar').innerHTML.includes('<small>99.7%</small>'));
+
+  dom.doc.documentElement.lang = 'bn';
+  dom.mutation();
+  assert.equal(dom.get('moonIllum').textContent, '৯৯.৭%');
+  assert(dom.get('moonCalendar').innerHTML.includes('<small>৯৯.৭%</small>'));
+
+  dom.doc.documentElement.lang = 'en';
+  dom.mutation();
+  dom.get('moonDate').value = '2027-01-22';
+  dom.get('moonDate').listeners.change();
+  dom.get('moonTime').value = '18:17';
+  dom.get('moonTime').listeners.change();
+  assert.equal(dom.get('moonIllum').textContent, '>99.9%');
+  assert(dom.get('moonCalendar').innerHTML.includes('<small>>99.9%</small>'));
+  dom.get('moonDate').value = '2027-02-06';
+  dom.get('moonDate').listeners.change();
+  dom.get('moonTime').value = '21:56';
+  dom.get('moonTime').listeners.change();
+  assert.equal(dom.get('moonIllum').textContent, '<0.1%');
+  assert(dom.get('moonCalendar').innerHTML.includes('<small>&lt;0.1%</small>'));
   tracker.dispose();
 });
