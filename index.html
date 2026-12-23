@@ -70,7 +70,13 @@
     <article class="panel moon-visual">
       <div class="moon-visual-top"><span><span class="scene-dot"></span> <span data-m="view">Calculated Moon appearance</span></span><time id="moonWhen"></time></div>
       <div class="moon-stage"><canvas id="moonCanvas" width="640" height="640" role="img" aria-label="Calculated Moon appearance"></canvas></div>
-      <div class="moon-phase-label"><span id="moonTrend"></span><h3 id="moonPhase"></h3><p id="moonDescription"></p></div>
+      <div class="moon-phase-label"><span id="moonTrend"></span><h3 id="moonPhase"></h3><p id="moonDescription"></p>
+        <div class="moon-cycle-angle">
+          <div class="moon-cycle-value"><span data-m="cycleAngle">Lunar cycle angle</span><strong id="moonCycleAngle">—</strong></div>
+          <p data-m="cycleAngleHelp">0° New Moon · 90° First Quarter · 180° Full Moon · 270° Last Quarter</p>
+          <p data-m="cycleAngleNote">Moon–Sun ecliptic longitude difference. Full Moon is labeled from 174° to 186°; the displayed angle is rounded.</p>
+        </div>
+      </div>
     </article>
     <aside class="panel moon-stats">
       <div class="moon-light"><span data-m="illum">Illuminated</span><strong id="moonIllum"></strong><div class="moon-progress"><div id="moonIllumBar"></div></div></div>
