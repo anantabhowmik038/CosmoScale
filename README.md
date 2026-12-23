@@ -1,8 +1,8 @@
 # CosmoScale — Solar System & Galaxy Explorer
 
-An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, and track lunar phases.
+An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, track lunar phases, and explore daily sunrise and sunset times in Bangladesh.
 
-**Current export:** v2.3.2 (Live Moon Tracker, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.4.0 (Live Sun and Moon Trackers, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
@@ -12,6 +12,8 @@ An interactive, bilingual astronomy learning website. Compare the eight planets 
 - Explore Planets atlas with English and Bengali histories, facts, diameters, masses and orbital periods.
 - Galaxy Explorer with Milky Way/Andromeda disk-size and distance comparisons, close-up mode, tilt and rotation.
 - Live Moon Tracker with phase, distance, lunar age, city-specific rise/set times and an interactive 30-day calendar.
+- Live Sun Tracker with sunrise, sunset, solar noon, day/night duration, real-time next-event countdown, eight division-center cities, and an interactive 30-day calendar.
+- Real archived NASA/SDO solar observation (304 Å extreme ultraviolet, false color), with source credit; not a live solar photograph.
 - English/Bangla switch; language preference stored locally.
 - No backend, accounts, API keys, package installation, or paid hosting required.
 
@@ -35,7 +37,7 @@ npm run check
 npm test
 ```
 
-The four test files run nine test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection and language switching. CI runs the same checks on GitHub push/PR.
+The five test files run 20 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
 
 ## Project structure
 
@@ -53,17 +55,19 @@ cosmoscale/
 │   │   ├── stars/            # sun.js and star registry
 │   │   ├── galaxies/         # milky-way.js, andromeda.js, and registry
 │   │   ├── moon/             # Phase records, city presets and NASA/LROC texture
+│   │   ├── sun/              # Solar city presets, real SDO image and credits
 │   │   └── solar-system.js   # Combined list and lookup
 │   ├── features/
 │   │   ├── comparison/      # Controller, geometry, comparisons
 │   │   ├── planet-explorer/  # Atlas and planet profile
 │   │   ├── planet-renderer/  # Sphere/ring rendering; per-body textures/
 │   │   ├── galaxy-explorer/  # Galaxy UI and seeded 3D particle renderer
-│   │   └── moon-tracker/     # Lunar calculations, rendering, UI, translations
+│   │   ├── moon-tracker/     # Lunar calculations, rendering, UI, translations
+│   │   └── sun-tracker/      # Solar calculations, UI and translations
 │   ├── vendor/astronomy-engine/ # Pinned MIT-licensed ephemeris
 │   ├── i18n/                # English and Bengali UI text, galaxy dictionaries
 │   ├── shared/              # DOM and mathematical utilities
-│   └── styles/              # Base, galaxy and Moon stylesheets
+│   └── styles/              # Base, bilingual, galaxy, Moon and Sun stylesheets
 ├── scripts/                 # Dependency-free development server and syntax check
 ├── tests/                   # Data, geometry, integration and UI logic tests
 ├── docs/
@@ -137,3 +141,11 @@ The app includes additional per-body and history source links. As the owner, cho
 ### v2.3.2
 - Consistent English/Bengali typography with local Noto Sans and Noto Sans Bengali fonts (SIL OFL 1.1, see src/assets/fonts/OFL.txt).
 - Shared counter sizing, stable header and Moon toolbar grids, and scroll-anchor preservation when switching languages. Longer translated descriptions can still wrap naturally.
+
+
+### v2.4.0 — Live Sun Tracker
+- Calculate sunrise, sunset and solar noon for an ideal sea-level horizon using Astronomy Engine and approximate city-center coordinates. Daylight is sunrise to sunset; night is sunset to following sunrise. Displayed times and durations are rounded to the nearest minute.
+- The 30-day calendar and live countdown use Bangladesh standard time (UTC+6) and update locally without an external API, sign-in or backend. A chosen date enters preview mode and suppresses the live countdown until Back to live.
+- Eight division-center city presets: existing five Moon locations plus Barishal, Rangpur and Mymensingh. Coordinates for the added cities are documented in `src/data/sun/locations.js`.
+- Solar image: NASA/SDO 304 Å archived extreme-ultraviolet observation, 22 February 2024. False color, original JPEG included locally. See [image credit](src/data/sun/IMAGE_CREDIT.md) and [NASA source](https://svs.gsfc.nasa.gov/14535/).
+- The Sun and Moon trackers share the existing fixed-Bangladesh-time helper functions; the lunar logic and results are unchanged.

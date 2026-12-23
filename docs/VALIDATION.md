@@ -47,3 +47,14 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 - Local SIL OFL Noto Sans and Noto Sans Bengali fonts share the same CSS sizes and line metrics; all four font assets are bundled.
 - Desktop hosted preview (1348px viewport) verified the counter at 53px, header at 78px, stable navigation and language controls, Moon toolbar and visualization dimensions, 30 calendar days and no horizontal overflow in either language.
 - Switching both directions using the visible language controls preserved the Moon heading position within 1px. Longer translations may still wrap naturally. Mobile responsive rules are included; no actual mobile browser test was performed.
+
+
+## Version 2.4.0 — Live Sun Tracker
+
+- All 61 syntax/module/HTML checks and 20 automated tests passed.
+- Compared calculated Dhaka sunrise/noon/sunset against the minute-rounded Time and Date tables for [24 December 2026](https://www.timeanddate.com/sun/bangladesh/dhaka?month=12&year=2026) and [21 June 2026](https://www.timeanddate.com/sun/bangladesh/dhaka?month=6&year=2026). Each of the six sampled events differs by less than one minute; this is not exhaustive validation of every date or city.
+- Verified eight division-center city presets, 30-day calendar and year rollover, date preview, invalid dates, live countdown transition, Bangla/English labels, and lunar regression tests.
+- Desktop browser preview (1348px viewport): image loaded at its original 1024px dimensions, both languages rendered without horizontal document overflow, language switching kept the Sun section heading position within 1px, and Rangpur/date/calendar selection and live reset worked. Existing Moon calendar still contained 30 days.
+- Image is a locally bundled archived NASA/SDO 304 Å extreme-ultraviolet observation (22 February 2024), presented in false color; it is not AI-generated or a live photograph.
+- Mobile responsive CSS is included; actual mobile viewport browser testing was not performed.
+- Calculation times are approximate for an ideal horizon and city-center coordinates, not a guarantee of observed sunrise/sunset at a particular building or site.
