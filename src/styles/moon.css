@@ -25,31 +25,18 @@
 @media(max-width:700px){.moon-section{padding:28px 12px 12px;scroll-margin-top:165px}.moon-grid{grid-template-columns:1fr}.moon-calendar{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.moon-calendar-panel,.moon-stats{padding:14px}.moon-stage{min-height:250px;padding:12px}.moon-stage canvas{width:min(100%,310px)}.moon-toolbar{padding:12px;gap:10px}.moon-field{flex-basis:125px}.moon-toolbar button{width:100%}.nav nav{column-gap:14px;row-gap:6px}.moon-event strong{max-width:55%}}
 @media(max-width:380px){.moon-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}.moon-day time{font-size:12px}}
 
-/* Live cue: steady text + slow breathing indicator, rather than flashing copy. */
-.nav nav a[data-m="nav"]{
-  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
-  padding:7px 11px;border:1px solid #397665;border-radius:20px;
-  color:#b9f5de;background:#16332d;box-shadow:0 0 10px #59e6ad18;
-  font-weight:700;line-height:1.3;
-}
-.nav nav a[data-m="nav"]::before,.moon-status:not(.is-preview)::before{
+/* Keep the existing green breathing cue on the Moon status badge. */
+.moon-status:not(.is-preview)::before{
   content:"";display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;
   background:#8ff7ba;box-shadow:0 0 6px #8ff7ba;
   animation:moon-live-breathe 2.5s ease-in-out infinite;
-}
-.nav nav a[data-m="nav"]:hover,.nav nav a[data-m="nav"]:focus-visible{
-  color:#e3fff0;background:#214b3d;border-color:#75d9a5;
 }
 @keyframes moon-live-breathe{
   0%,100%{opacity:.58;box-shadow:0 0 3px #8ff7ba,0 0 0 0 #8ff7ba55}
   50%{opacity:1;box-shadow:0 0 10px #8ff7ba,0 0 0 5px #8ff7ba12}
 }
-@media(max-width:650px){
-  .nav nav a[data-m="nav"]{padding:5px 8px;gap:6px}
-  .nav nav a[data-m="nav"]::before{width:7px;height:7px}
-}
 @media(prefers-reduced-motion:reduce){
-  .nav nav a[data-m="nav"]::before,.moon-status:not(.is-preview)::before{animation:none;opacity:1}
+  .moon-status:not(.is-preview)::before{animation:none;opacity:1}
 }
 
 /* Date/time preview controls keep user-entered minutes and local date visible. */
