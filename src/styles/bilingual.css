@@ -1,0 +1,94 @@
+/* The two Noto families use a shared size and baseline for English and Bengali.
+   Local WOFF fonts avoid platform-dependent Bengali fallback. */
+@font-face {
+  font-family: 'Cosmo Noto';
+  src: url('../assets/fonts/NotoSans-Regular.woff') format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+  ascent-override: 100%; descent-override: 35%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cosmo Noto';
+  src: url('../assets/fonts/NotoSans-Bold.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
+  ascent-override: 100%; descent-override: 35%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cosmo Noto';
+  src: url('../assets/fonts/NotoSansBengali-Regular.woff') format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0980-09FF;
+  ascent-override: 100%; descent-override: 35%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cosmo Noto';
+  src: url('../assets/fonts/NotoSansBengali-Bold.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
+  unicode-range: U+0980-09FF;
+  ascent-override: 100%; descent-override: 35%; line-gap-override: 0%;
+}
+
+/* Our language switch restores the element anchor explicitly. */
+html {overflow-anchor:none}
+body {font-family:'Cosmo Noto',system-ui,sans-serif;line-height:1.55}
+button,select,input {font-family:inherit}
+/* Equal counter typography overrides the old Bengali-only scale. */
+html[lang] .stage-head strong {font-size:clamp(33px,4vw,53px);line-height:1.15;letter-spacing:0}
+
+/* A fixed grid means labels never shift the language buttons or navigation slots. */
+.nav {display:grid;grid-template-columns:280px minmax(0,1fr) 132px;gap:20px}
+.nav .brand {min-width:0;white-space:nowrap}
+.nav .brand small {letter-spacing:1.4px}
+.nav nav {
+  display:grid;grid-template-columns:1fr 1.45fr 1fr 1.25fr 1fr;
+  align-items:stretch;gap:8px;width:100%;max-width:640px;justify-self:center;
+}
+.nav nav a {
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-width:0;min-height:38px;white-space:normal;line-height:1.35;
+}
+.nav nav a[data-m="nav"] {white-space:normal;justify-content:center;min-width:0}
+.nav .lang {display:grid;grid-template-columns:1fr 1fr;justify-self:end;width:132px}
+.nav .lang button {min-width:0;text-align:center;padding-inline:6px;line-height:1.55}
+
+.moon-toolbar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(124px,.42fr);align-items:end}
+.moon-toolbar p {grid-column:1/-1}
+.moon-toolbar .moon-field {min-width:0}
+.moon-toolbar button {width:100%;min-height:44px;line-height:1.4}
+.moon-status {min-width:230px;justify-content:center;white-space:normal;text-align:center;line-height:1.4}
+.moon-stat>span {min-block-size:1.55em}
+.moon-day {min-block-size:92px}
+.moon-calendar-caption {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.moon-calendar-caption #moonCalendarTime {text-align:right}
+.planet-card small,.galaxy-card .type,.detail .type {line-height:1.55}
+/* Keep regular control and card rows readable without clipping translations. */
+.modes button {white-space:normal;min-height:54px}
+.playback .play {min-width:108px;justify-content:center}
+.galaxy-modes {display:grid;grid-template-columns:1fr 1fr}
+.galaxy-modes button {white-space:normal;min-height:32px;line-height:1.4}
+
+@media(max-width:1050px) {
+  .nav {height:auto;min-height:78px;grid-template-columns:minmax(0,1fr) 132px;gap:8px 16px;padding-block:10px}
+  .nav .brand {grid-column:1;grid-row:1}
+  .nav .lang {grid-column:2;grid-row:1}
+  .nav nav {grid-column:1/-1;grid-row:2;order:unset;max-width:700px;border-top:1px solid #1b263c;padding-top:6px}
+  .hero,.explore-section,.galaxy-section,.moon-section,.science-section {scroll-margin-top:140px}
+  .moon-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+  html[lang] .stage-head strong {font-size:36px}
+  .nav {padding:9px 12px;gap:6px 8px;grid-template-columns:minmax(0,1fr) 108px}
+  .nav .lang {width:108px}
+  .nav .brand {white-space:normal;min-height:48px;align-items:center}
+  .nav .brand>span:last-child {min-width:0}
+  .nav .brand small {font-size:9px;letter-spacing:.6px;line-height:1.25;min-height:22.5px;overflow-wrap:anywhere}
+  .nav nav {gap:4px;grid-template-columns:repeat(5,minmax(0,1fr));font-size:12px}
+  .nav nav a {min-height:44px;font-size:12px}
+  .nav nav a[data-m="nav"] {padding:4px;gap:4px;line-height:1.3}
+  .hero,.explore-section,.galaxy-section,.moon-section,.science-section {scroll-margin-top:145px}
+  .moon-status {min-width:0;max-width:100%}
+  .moon-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .moon-toolbar button {min-height:44px}
+  .moon-calendar-caption {display:block}
+  .moon-calendar-caption #moonCalendarTime {text-align:left}
+  .playback .play {min-width:86px;white-space:normal}
+}
