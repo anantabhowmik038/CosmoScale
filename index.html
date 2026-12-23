@@ -10,6 +10,7 @@
 
 <link rel="stylesheet" href="./src/styles/bilingual.css">
 <link rel="stylesheet" href="./src/styles/sun.css">
+<link rel="stylesheet" href="./src/styles/live-nav.css">
 <link rel="preload" href="./src/assets/fonts/NotoSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSansBengali-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -18,7 +19,7 @@
 <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#moon" data-m="nav">Live Moon</a><a href="#sun" data-s="nav" class="sun-nav">Live Sun</a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
+<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#moon" class="live-nav moon-nav"><span class="live-nav-emoji" aria-hidden="true">🌙</span><span class="live-nav-label" data-m="nav">Live Moon</span></a><a href="#sun" class="live-nav sun-nav"><span class="live-nav-emoji" aria-hidden="true">☀️</span><span class="live-nav-label" data-s="nav">Live Sun</span></a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
 <main>
 <section id="compare" class="hero">
 <div class="section-intro"><div class="eyebrow"><span class="live-dot"></span><span data-i="eyebrow">THE SOLAR SYSTEM, IN PERSPECTIVE</span></div><h1 data-i="head">How big is our <em>solar system?</em></h1><p data-i="sub">Choose two worlds. See the difference in size, and discover how many smaller worlds equal the volume of a larger one.</p></div>
