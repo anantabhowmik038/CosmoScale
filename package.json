@@ -1,6 +1,6 @@
 {
   "name": "cosmoscale",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "Bilingual interactive solar system, galaxy, Moon and Sun explorer",
   "private": true,
   "type": "module",
