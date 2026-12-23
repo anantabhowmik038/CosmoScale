@@ -177,3 +177,33 @@ test('Moon calendar and main panel use identical illumination precision', () => 
   assert(dom.get('moonCalendar').innerHTML.includes('<small>&lt;0.1%</small>'));
   tracker.dispose();
 });
+
+test('Lunar cycle angle follows the selected moment and language', () => {
+  const dom = installMockDOM();
+  const tracker = createMoonTracker({
+    clock: () => new Date('2026-12-23T22:56:00Z'),
+    schedule: false
+  });
+  assert.equal(dom.get('moonPhase').textContent, 'Full Moon');
+  assert.equal(dom.get('moonCycleAngle').textContent, '178.48°');
+  dom.doc.documentElement.lang = 'bn';
+  dom.mutation();
+  assert.equal(dom.get('moonCycleAngle').textContent, '১৭৮.৪৮°');
+
+  dom.get('moonDate').value = '2027-01-23';
+  dom.get('moonDate').listeners.change();
+  dom.get('moonTime').value = '04:55';
+  dom.get('moonTime').listeners.change();
+  assert.equal(dom.get('moonPhase').textContent, 'কৃষ্ণপক্ষের প্রায় পূর্ণ চাঁদ');
+  assert.equal(dom.get('moonCycleAngle').textContent, '১৮৬.২৫°');
+  dom.get('moonLocation').value = 'chattogram';
+  dom.get('moonLocation').listeners.change();
+  assert.equal(dom.get('moonCycleAngle').textContent, '১৮৬.২৫°');
+
+  dom.doc.documentElement.lang = 'en';
+  dom.mutation();
+  assert.equal(dom.get('moonCycleAngle').textContent, '186.25°');
+  dom.get('moonLive').listeners.click();
+  assert.equal(dom.get('moonCycleAngle').textContent, '178.48°');
+  tracker.dispose();
+});
