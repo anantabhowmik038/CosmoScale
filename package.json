@@ -1,0 +1,16 @@
+{
+  "name": "cosmoscale",
+  "version": "2.1.0",
+  "description": "Bilingual interactive solar system and galaxy explorer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/comparison.test.js tests/galaxies.test.js tests/main.test.js",
+    "check": "node scripts/check.mjs"
+  }
+}
