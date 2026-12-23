@@ -32,7 +32,15 @@ export function createMoonTracker({clock=()=>new Date(),schedule=true}={}){
     $('moonWhen').textContent=dt(date,{dateStyle:'full',timeStyle:'short',hour12:true});
     $('moonPhase').textContent=PHASES[phase.index][lang];
     $('moonDescription').textContent=PHASES[phase.index][lang==='bn'?'descBn':'descEn'];
-    $('moonTrend').textContent=phase.waxing?tr('waxing'):tr('waning');
+    if (phase.index === 4) {
+  $('moonTrend').textContent = tr('fullTrend');
+} else if (phase.index === 0) {
+  $('moonTrend').textContent = tr('newTrend');
+} else {
+  $('moonTrend').textContent = phase.waxing
+    ? tr('waxing')
+    : tr('waning');
+}
     $('moonIllum').textContent=fmt(phase.fraction*100,1)+'%';
     $('moonDistance').textContent=fmt(phase.distance)+' '+tr('km');
     $('moonAge').textContent=(phase.age===null?'—':fmt(phase.age,1)+' '+tr('days'));
