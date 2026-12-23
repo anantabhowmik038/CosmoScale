@@ -14,3 +14,30 @@ The export is derived from the latest CosmoScale source with the Saturn ring cli
 The tests use native ES modules with deterministic mocked browser DOM/canvas methods for interaction and geometric tests. The HTTP smoke test verifies files and MIME types but not visual output. A new live browser visual check of the exported modular code on desktop/mobile was not performed. Before public release, open the local site and manually verify size scale (especially Saturn left/right), volume fill, atlas/profile cards, Galaxy Explorer, and both languages at desktop and mobile sizes.
 
 The galaxy visualization remains an illustrative model rather than a detailed physical simulation; the current shared-scale comparison is between Milky Way and Andromeda.
+
+
+## Version 2.2 Live Moon update
+
+- 54 files passed syntax/relative module and HTML asset checks; all nine automated tests passed.
+- USNO's December 2026 primary phase events matched Astronomy Engine within three minutes of the published rounded times.
+- Validated local midnight and noon, new/full/quarter phases, illumination and distance bounds, 30-day year rollover, two observing cities, date preview, live reset and bilingual output.
+- The equivalent hosted Moon feature was checked in a desktop browser with its actual NASA/LROC texture, EN/BN translation, date preview, city selection and Live reset. No actual mobile viewport browser test was performed.
+- The tracker computes an approximate north-up lunar phase image, not a direct observation; astronomical rise/set calculations assume an ideal horizon.
+
+## Version 2.2.1
+
+- Compared 12 USNO primary events spanning December 2026 through February 2027; maximum difference was approximately 75 seconds compared with published minute-rounded times.
+- USNO Dhaka city-center data for 2026-12-24: moonrise 17:35, moonset 06:48, illuminated fraction rounded to 100%; Astronomy Engine 17:34:52, 06:48:01 and noon 99.84%.
+- Desktop browser confirmed the green Live Moon indicator and 2.5-second repeating animation. CSS respects reduced-motion preferences.
+- These are sample-based reference checks, not exhaustive validation across all dates/locations.
+
+## Version 2.3.0
+
+- All 54 syntax/module/HTML checks and 11 automated test cases passed.
+- Verified exact Bangladesh time conversion, midnight rollover, invalid input rejection, time-dependent phase/distance, daily rise/set invariance, 30-day calendar synchronization, bilingual mode, and live reset.
+- Desktop preview: December 25, 2026 at 06:00 versus 20:30 showed 98.6% versus 96.3% illumination; Bengali switching and live reset worked. No actual mobile browser test was performed.
+
+## Version 2.3.1
+
+- All 54 syntax/module/HTML checks and 12 automated tests passed.
+- Tests verify explicit 12-hour AM/PM formatting in English and Bengali, including 02:45 AM vs PM, midnight (12:00 AM), noon (12:00 PM), and the calendar snapshot time and accessible date-time label.

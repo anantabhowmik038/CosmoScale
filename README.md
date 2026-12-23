@@ -1,8 +1,8 @@
 # CosmoScale — Solar System & Galaxy Explorer
 
-An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies.
+An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, and track lunar phases.
 
-**Current export:** v2.1.0 (based on the deployed version with the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.3.1 (Live Moon Tracker, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
@@ -11,8 +11,9 @@ An interactive, bilingual astronomy learning website. Compare the eight planets 
 - Responsive canvas rendering with ring-aware sizing for Saturn.
 - Explore Planets atlas with English and Bengali histories, facts, diameters, masses and orbital periods.
 - Galaxy Explorer with Milky Way/Andromeda disk-size and distance comparisons, close-up mode, tilt and rotation.
+- Live Moon Tracker with phase, distance, lunar age, city-specific rise/set times and an interactive 30-day calendar.
 - English/Bangla switch; language preference stored locally.
-- No backend, accounts, API keys, external packages, or paid hosting required.
+- No backend, accounts, API keys, package installation, or paid hosting required.
 
 ## Run locally
 
@@ -34,7 +35,7 @@ npm run check
 npm test
 ```
 
-The three test files run six test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions and language switching. CI runs the same checks on GitHub push/PR.
+The four test files run nine test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection and language switching. CI runs the same checks on GitHub push/PR.
 
 ## Project structure
 
@@ -51,15 +52,18 @@ cosmoscale/
 │   │   │   └── index.js
 │   │   ├── stars/            # sun.js and star registry
 │   │   ├── galaxies/         # milky-way.js, andromeda.js, and registry
+│   │   ├── moon/             # Phase records, city presets and NASA/LROC texture
 │   │   └── solar-system.js   # Combined list and lookup
 │   ├── features/
 │   │   ├── comparison/      # Controller, geometry, comparisons
 │   │   ├── planet-explorer/  # Atlas and planet profile
 │   │   ├── planet-renderer/  # Sphere/ring rendering; per-body textures/
-│   │   └── galaxy-explorer/  # Galaxy UI and seeded 3D particle renderer
+│   │   ├── galaxy-explorer/  # Galaxy UI and seeded 3D particle renderer
+│   │   └── moon-tracker/     # Lunar calculations, rendering, UI, translations
+│   ├── vendor/astronomy-engine/ # Pinned MIT-licensed ephemeris
 │   ├── i18n/                # English and Bengali UI text, galaxy dictionaries
 │   ├── shared/              # DOM and mathematical utilities
-│   └── styles/              # Base and galaxy stylesheets
+│   └── styles/              # Base, galaxy and Moon stylesheets
 ├── scripts/                 # Dependency-free development server and syntax check
 ├── tests/                   # Data, geometry, integration and UI logic tests
 ├── docs/
@@ -103,3 +107,29 @@ Galaxy comparison uses NASA’s 2006 broad stellar disk estimates of 100,000 and
 - [NASA — Uncertain future encounter](https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/)
 
 The app includes additional per-body and history source links. As the owner, choose a repository license before publicly releasing the source.
+
+
+## Live Moon Tracker (v2.2)
+
+- Real-time astronomical phase, illuminated fraction, lunar age and geocentric distance.
+- Moonrise and moonset estimates for five Bangladesh city-center presets.
+- Thirty-day calendar, selectable date and time in Bangladesh standard time (UTC+6), and four upcoming primary phase events. All calendar snapshots use the displayed time of day; live mode follows the current time. Moonrise and moonset are for the selected date and city.
+- Calculations are browser-local and refresh every minute in Live mode. No API key, server, paid service, or GPS permission is needed.
+- The lunar surface is a north-up mean-face projection of the NASA/LROC color map. Illumination is calculated; this is not a live photograph, and local orientation, libration, eclipses, clouds and terrain are not modeled.
+- Modules: `src/features/moon-tracker/`, `src/data/moon/`, `src/styles/moon.css`. Astronomy Engine v2.1.19 is vendored unchanged in `src/vendor/astronomy-engine/` (MIT notice in source).
+- Texture: [NASA SVS CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/), visualization by Ernie Wright, derived from NASA/LROC WAC data. Asset projected locally from `lroc_color_2k.jpg`.
+- Regression event checks: [USNO 2026 primary lunar phases](https://aa.usno.navy.mil/calculated/moon/phases?year=2026).
+
+### v2.2.1
+- Added a gentle green, 2.5-second Live Moon navigation indicator (disabled by reduced-motion preference).
+- Additional phase comparisons against USNO and a Dhaka rise/set check.
+
+### v2.2.2
+- Added bilingual copyright attribution in the site footer. Third-party licenses and credits remain unchanged.
+
+### v2.3.0
+- Added a minute-resolution time picker alongside the date picker; the Moon phase, illuminated fraction, distance, age, and upcoming events use the selected moment.
+- Calendar snapshots use the same time of day, with a visible bilingual time label. Back to live restores the current Bangladesh date and time.
+
+### v2.3.1
+- Show explicit AM/PM in all Moon date-time summaries, calendar accessibility labels, and event times, in English and Bengali.
