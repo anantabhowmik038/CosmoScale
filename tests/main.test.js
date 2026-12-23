@@ -33,3 +33,20 @@ test('Language changes preserve the visible section anchor',async()=>{
   const heading=element(145,250);
   assert.equal(visibleAnchor([section,heading],90).element,heading);
 });
+
+test('Live navigation keeps stationary emoji separate from bilingual labels',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const css=await readFile(new URL('../src/styles/live-nav.css',import.meta.url),'utf8');
+  const {M}=await import('../src/features/moon-tracker/i18n.js');
+  const {S}=await import('../src/features/sun-tracker/i18n.js');
+  for(const [id,key,emoji,translations] of [['moon','m','🌙',M],['sun','s','☀️',S]]){
+    assert(html.includes('<a href="#'+id+'" class="live-nav '+id+'-nav"><span class="live-nav-emoji" aria-hidden="true">'+emoji+'</span><span class="live-nav-label" data-'+key+'="nav">'+translations.en.nav+'</span></a>'));
+    assert(translations.bn.nav.startsWith('লাইভ '));
+    assert(!translations.bn.nav.includes(emoji));
+    assert(css.includes('.nav nav .'+id+'-nav'));
+  }
+  assert(css.includes('animation:live-nav-breathe 2.5s ease-in-out infinite'));
+  assert(css.includes('@media(prefers-reduced-motion:reduce)'));
+  assert(css.includes('.nav nav .live-nav::before{animation:none'));
+});
