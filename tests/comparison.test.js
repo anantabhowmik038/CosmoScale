@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { BODIES, byId } from '../src/data/solar-system.js';
 import { sizeLayout, volumeRadius, bodyVisualExtent, SATURN_RING_EXTENT } from '../src/features/comparison/layout.js';
 import { compareBodies } from '../src/features/comparison/math.js';
+import { diameterMeasurement } from '../src/features/comparison/measurement.js';
 import { rgb } from '../src/features/planet-renderer/textures/index.js';
 import { installMockDOM } from './mock-dom.js';
 
@@ -45,6 +46,10 @@ test('All 81 ordered pairs and both visualization modes render with native modul
     assert(cmp.pair().vr>=1&&Number.isFinite(cmp.pair().dr));
     cmp.seek(0);cmp.seek(.5);cmp.seek(1);
     cmp.setMode('size');assert.equal(cmp.getState().mode,'size');
+    for(const progress of [0,.5,1]){
+      cmp.seek(progress);assert.equal(cmp.getState().p,progress);
+      assert(!dom.get('play').disabled&&!dom.get('progress').disabled&&!dom.get('speed').disabled&&!dom.get('reset').disabled);
+    }
   }
   setLanguage('bn');cmp.renderOptions();cmp.renderCompare(false);atlas.renderAtlas();
   assert.equal(dom.doc.documentElement.lang,'bn');
@@ -53,4 +58,60 @@ test('All 81 ordered pairs and both visualization modes render with native modul
   setLanguage('en');cmp.renderOptions();cmp.renderCompare(false);atlas.renderAtlas();
   assert(dom.get('planetA').innerHTML.includes('Saturn'));
   assert(dom.draws>0);
+});
+
+
+test('Diameter rulers preserve the exact scale and measure all ordered pairs',()=>{
+  for(const width of [240,320,400,650,840,1200])for(const a of BODIES)for(const b of BODIES){
+    const {r1,r2}=sizeLayout(width,440,a,b);
+    const ratio=compareBodies(a,b).dr;
+    for(const p of [0,.25,.5,.999,1]){
+      const m=diameterMeasurement(r1,r2,p);
+      assert(Math.abs(m.span/m.unit-ratio)<1e-8);
+      assert(Math.abs(m.covered/m.unit-ratio*p)<1e-8);
+      assert(m.ticks.every((tick,i)=>Math.abs(tick/m.unit-(i+1))<1e-8&&tick<m.span+1e-8));
+      if(m.unit<7)assert.equal(m.ticks.length,0);
+      if(p===1)assert.equal(m.covered,m.span);
+    }
+  }
+});
+
+test('Play, pause, resume, seek, reset, speed and replay work in both modes',async()=>{
+  const dom=installMockDOM();
+  const {setLanguage,ratioText}=await import('../src/i18n/index.js');
+  const {createComparison}=await import('../src/features/comparison/index.js');
+  setLanguage('en');
+  const cmp=createComparison();
+  const click=id=>dom.get(id).listeners.click();
+  const change=(id,value,event='change')=>dom.get(id).listeners[event]({target:{value:String(value)}});
+  const approx=(actual,expected)=>assert(Math.abs(actual-expected)<1e-9);
+  for(const mode of ['volume','size']){
+    cmp.setMode(mode);cmp.compare('earth','jupiter');
+    for(const id of ['play','speed','progress','reset'])assert(!dom.get(id).disabled);
+    assert.equal(dom.get('playLabel').textContent,'Start simulation');
+    change('speed',1);click('play');assert(cmp.getState().running);
+    dom.step(0);dom.step(2000);approx(cmp.getState().p,.25);
+    click('play');assert(!cmp.getState().running);assert.equal(dom.get('playLabel').textContent,'Resume');
+    dom.step(5000);approx(cmp.getState().p,.25);
+    click('play');dom.step(6000);dom.step(7000);approx(cmp.getState().p,.375);
+    change('speed',2);dom.step(8000);approx(cmp.getState().p,.625);
+    change('speed',.5);dom.step(9000);approx(cmp.getState().p,.6875);
+    change('speed',4);dom.step(10000);approx(cmp.getState().p,1);
+    assert(!cmp.getState().running);assert.equal(dom.get('playLabel').textContent,'Replay');
+    click('play');approx(cmp.getState().p,0);assert(cmp.getState().running);
+    change('progress',500,'input');approx(cmp.getState().p,.5);assert(!cmp.getState().running);
+    if(mode==='size'){
+      assert.equal(dom.get('counter').textContent,ratioText(cmp.pair().dr)+'×');
+      assert(dom.get('counterUnit').textContent.includes('Earth diameters'));
+    }
+    setLanguage('bn');cmp.renderOptions();cmp.renderCompare(false);approx(cmp.getState().p,.5);
+    assert.equal(dom.get('playLabel').textContent,'চালিয়ে যাও');
+    assert.equal(dom.get('reset').attrs['aria-label'],'অ্যানিমেশন রিসেট');
+    if(mode==='size')assert(dom.get('counterUnit').textContent.includes('মাপা হয়েছে'));
+    setLanguage('en');cmp.renderOptions();cmp.renderCompare(false);
+    click('reset');approx(cmp.getState().p,0);assert.equal(dom.get('playLabel').textContent,'Start simulation');
+  }
+  click('play');dom.step(12000);dom.step(13000);cmp.compare('saturn','earth');
+  approx(cmp.getState().p,0);assert(!cmp.getState().running);
+  click('play');cmp.setMode('volume');approx(cmp.getState().p,0);assert(!cmp.getState().running);
 });
