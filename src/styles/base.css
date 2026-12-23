@@ -7,3 +7,11 @@
 @media(min-width:1001px){.hero{padding-top:30px}.section-intro{margin-bottom:24px}.section-intro h1{margin:10px 0}.control .panel-title,.insights .panel-title{margin-bottom:17px}.rule{margin:15px 0 13px}.pick{height:54px}.presets button{padding-block:6px}.control,.insights{padding-top:16px;padding-bottom:16px}.viewport{min-height:520px}}
 @media(max-width:650px){.main-metric strong.long-ratio{font-size:21px;letter-spacing:-.6px}}
 
+
+
+/* Brand footer and copyright */
+.site-footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 16px;align-items:center;max-width:1540px;margin:25px auto 0;padding:24px 5% 18px}
+.site-footer .footer-tagline{text-align:center;line-height:1.6}
+.site-footer .footer-back{text-align:right;white-space:nowrap}
+.site-footer .footer-copyright{grid-column:1/-1;margin:0;border-top:1px solid #263046;padding:16px 0 0;text-align:center;color:#98a9c4;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:650px){.site-footer{grid-template-columns:1fr auto;padding:20px 14px 16px;gap:12px}.site-footer .footer-tagline{grid-row:2;grid-column:1/-1;text-align:center}.site-footer .footer-back{grid-row:1;grid-column:2}.site-footer .footer-copyright{grid-row:3;padding-top:13px}}

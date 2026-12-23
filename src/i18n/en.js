@@ -37,6 +37,7 @@ export default {
   "sources": "Sources",
   "sourceText": "Mean radii and planetary characteristics are based on NASA fact sheets. Introductory history is adapted from NASA’s Solar System overview and individual planet pages.",
   "footer": "A journey through our cosmic neighborhood.",
+  "copyright": "© 2026 Ananta Bhowmik. All rights reserved.",
   "back": "Back to top ↑",
   "start": "Start simulation",
   "pause": "Pause",
