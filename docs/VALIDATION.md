@@ -64,3 +64,10 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 - Browser preview verified English and Bengali labels and fixed emoji, distinct green/amber dot colors, and the shared 2.5-second animation. Desktop header size and both live link rectangles were identical across languages.
 - Narrow-width embedded browser previews at 320px, 390px and 480px visually verified both languages; at 320px labels wrap onto two readable lines without clipping. No physical mobile-device test was performed.
 - Reduced-motion fallback is covered by the markup/CSS regression test. Moon and Sun astronomical calculations and calendars are unchanged.
+
+## Version 2.4.2 — Interactive size-scale simulation
+- 62 JavaScript/module/HTML asset checks and all 23 automated tests passed.
+- All 81 ordered pairs render both modes and seek at 0%, 50%, 100%. Diameter measurement tests exercise all pairs at six widths and five progress values, preserving the exact final diameter ratio and skipping unresolvable tick marks.
+- Playback state tests cover Start, Pause, Resume, Replay, Reset, timeline scrubbing, 0.5×/1×/2×/4× speeds, language changes, and resetting on pair/mode changes, including reduced-motion manual playback.
+- Desktop browser preview verified enabled size controls, Earth/Jupiter measuring sweep and 10.97× final ratio, speed/mode changes, reset, pause and preserved progress across English/Bengali, Saturn in both positions without clipped rings, and continued volume-fill playback. Physical mobile-device testing was not performed.
+- No scientific data, astronomical trackers or shared bilingual navigation styles changed.
