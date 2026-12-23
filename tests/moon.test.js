@@ -118,3 +118,33 @@ test('Moon appearance timestamp distinguishes 2:45 AM/PM, midnight and noon',()=
   }
   tracker.dispose();
 });
+
+test('Moon illumination trend labels match the phase in both languages', () => {
+  const dom = installMockDOM();
+  const tracker = createMoonTracker({
+    clock: () => new Date('2026-12-24T02:00:00Z'),
+    schedule: false
+  });
+
+  const cases = [
+    ['2026-12-09', 'Near minimum illumination', 'আলোকিত অংশ প্রায় সর্বনিম্ন'],
+    ['2026-12-13', 'Waxing', 'আলোকিত অংশ বাড়ছে'],
+    ['2026-12-24', 'Near maximum illumination', 'আলোকিত অংশ প্রায় সর্বোচ্চ'],
+    ['2026-12-27', 'Waning', 'আলোকিত অংশ কমছে']
+  ];
+
+  for (const [date, en, bn] of cases) {
+    dom.get('moonDate').value = date;
+    dom.get('moonDate').listeners.change();
+
+    dom.doc.documentElement.lang = 'en';
+    dom.mutation();
+    assert.equal(dom.get('moonTrend').textContent, en);
+
+    dom.doc.documentElement.lang = 'bn';
+    dom.mutation();
+    assert.equal(dom.get('moonTrend').textContent, bn);
+  }
+
+  tracker.dispose();
+});
