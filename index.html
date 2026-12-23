@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the solar system and compare planets in interactive scale and volume simulations, in English and Bangla. Explore the Milky Way and Andromeda galaxies.">
+<meta name="description" content="Explore the solar system and compare planets in interactive scale and volume simulations, in English and Bangla. Explore galaxies, lunar phases, and daily sunrise and sunset times in Bangladesh.">
 <title>CosmoScale — Solar System Explorer</title>
 <link rel="stylesheet" href="./src/styles/base.css">
 <link rel="stylesheet" href="./src/styles/galaxies.css">
 <link rel="stylesheet" href="./src/styles/moon.css">
 
 <link rel="stylesheet" href="./src/styles/bilingual.css">
+<link rel="stylesheet" href="./src/styles/sun.css">
 <link rel="preload" href="./src/assets/fonts/NotoSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSansBengali-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -17,7 +18,7 @@
 <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#moon" data-m="nav">Live Moon</a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
+<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#moon" data-m="nav">Live Moon</a><a href="#sun" data-s="nav" class="sun-nav">Live Sun</a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
 <main>
 <section id="compare" class="hero">
 <div class="section-intro"><div class="eyebrow"><span class="live-dot"></span><span data-i="eyebrow">THE SOLAR SYSTEM, IN PERSPECTIVE</span></div><h1 data-i="head">How big is our <em>solar system?</em></h1><p data-i="sub">Choose two worlds. See the difference in size, and discover how many smaller worlds equal the volume of a larger one.</p></div>
@@ -92,6 +93,51 @@
   </div>
   <article class="panel moon-calendar-panel"><h3 data-m="calendar">30-day lunar calendar</h3><div class="moon-calendar-caption"><p data-m="calDesc">Select any day to explore its Moon phase.</p><p id="moonCalendarTime">Daily snapshots</p></div><div id="moonCalendar" class="moon-calendar"></div></article>
   <div class="moon-method"><p data-m="note">North-up, mean lunar face; modeled illumination, not a live photograph. City affects rise and set times, not the displayed orientation. Weather and terrain are not included.</p><p data-m="method">Primary phase labels apply within 6° of their exact longitude; event times below show the precise calculated moments.</p><div><strong data-m="source">Scientific data &amp; imagery</strong> · <a href="https://github.com/cosinekitty/astronomy" rel="noopener" target="_blank" data-m="model">Astronomy Engine (MIT)</a> · <a href="https://svs.gsfc.nasa.gov/4720/" rel="noopener" target="_blank" data-m="map">NASA/LROC lunar color map</a> · <a href="https://science.nasa.gov/moon/daily-moon-guide/" rel="noopener" target="_blank" data-m="guide">NASA Daily Moon Guide</a></div></div>
+</section>
+<section id="sun" class="sun-section">
+  <div class="section-title">
+    <div><h2 data-s="title">Live Sun Tracker</h2><p data-s="intro">Explore sunrise, sunset and the changing length of daylight across Bangladesh.</p></div>
+    <span class="sun-status" id="sunStatus">Live · Bangladesh time</span>
+  </div>
+  <div class="panel sun-toolbar">
+    <div class="sun-field"><label for="sunDate" data-s="date">Choose a date</label><input id="sunDate" type="date" min="2000-01-01" max="2100-12-31" required></div>
+    <div class="sun-field"><label for="sunLocation" data-s="location">Observation city · Bangladesh</label><select id="sunLocation"><option value="dhaka">Dhaka</option></select></div>
+    <button type="button" id="sunLive" data-s="today">Back to live</button>
+    <p data-s="dateHelp">Select a day or a city. All times use Bangladesh time (UTC+6).</p>
+  </div>
+  <div class="sun-grid">
+    <figure class="panel sun-photo-panel">
+      <div class="sun-photo-frame"><img id="sunPhoto" src="./src/data/sun/sdo-304-2024-02-22.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt="Real NASA Solar Dynamics Observatory image of the Sun at 304 angstroms, with a bright solar flare."></div>
+      <figcaption><a href="https://svs.gsfc.nasa.gov/14535/" target="_blank" rel="noopener" data-s="imageCredit">NASA/SDO · 22 February 2024</a><p data-s="imageNote">Archived real observation in extreme ultraviolet (false color), not a live image.</p></figcaption>
+    </figure>
+    <aside class="panel sun-stats">
+      <p class="sun-when" id="sunWhen"></p>
+      <div class="sun-countdown">
+        <span id="sunNextLabel"></span><strong id="sunCountdown">—</strong>
+      </div>
+      <div class="sun-stat-grid">
+        <div class="sun-stat"><span data-s="rise">Sunrise</span><strong id="sunRise">—</strong></div>
+        <div class="sun-stat"><span data-s="set">Sunset</span><strong id="sunSet">—</strong></div>
+        <div class="sun-stat"><span data-s="noon">Solar noon</span><strong id="sunNoon">—</strong></div>
+        <div class="sun-stat"><span data-s="daylight">Daylight duration</span><strong id="sunDaylight">—</strong></div>
+        <div class="sun-stat sun-night"><span data-s="night">Night after sunset</span><strong id="sunNight">—</strong></div>
+      </div>
+      <p class="sun-muted" data-s="nightNote">Night duration is the interval from the selected sunset to the following sunrise.</p>
+    </aside>
+  </div>
+  <article class="panel sun-calendar-panel">
+    <h3 data-s="calendar">30-day solar calendar</h3><p data-s="calendarHelp">Select a date to view its solar times.</p>
+    <div class="sun-table-scroll" tabindex="0" role="region" aria-labelledby="sunCalendarTitle">
+      <table class="sun-table">
+        <caption id="sunCalendarTitle" class="sun-visually-hidden" data-s="calendar">30-day solar calendar</caption>
+        <thead><tr><th scope="col" data-s="day">Date</th><th scope="col" data-s="rise">Sunrise</th><th scope="col" data-s="noon">Solar noon</th><th scope="col" data-s="set">Sunset</th><th scope="col" data-s="duration">Daylight</th></tr></thead>
+        <tbody id="sunCalendar"></tbody>
+      </table>
+    </div>
+  </article>
+  <div class="sun-method"><p data-s="modelNote">Calculated at approximate city-center coordinates with a standard ideal horizon. Times and durations are rounded to the nearest minute; local terrain, observer height and weather can affect visibility.</p>
+    <strong data-s="source">Sources</strong> · <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine (MIT)</a> · <a href="https://svs.gsfc.nasa.gov/14535/" target="_blank" rel="noopener">NASA/SDO</a> · <a href="https://geonames.org/" target="_blank" rel="noopener">GeoNames</a>
+  </div>
 </section>
 <section id="science" class="science-section"><div class="section-title"><div><div class="eyebrow" data-i="scienceKicker">BEHIND THE MODEL</div><h2 data-i="scienceHead">The science of scale</h2></div></div><div class="science-grid"><article class="panel"><h3 data-i="formulaHead">Volume changes cubically</h3><div class="formula">V = (4/3)πr³</div><p data-i="formulaText">For two approximately spherical bodies, their volume ratio is the cube of their mean radius ratio. The diameter ratio is simply the radius ratio.</p><div class="formula small">V₁ / V₂ = (r₁ / r₂)³</div></article><article class="panel"><h3 data-i="interpretHead">How to read the simulation</h3><p data-i="interpretText">The larger body is automatically the container in volume mode. The rising counter represents equivalent volume, not a count of physically packed planets. At large ratios, a visible sphere represents a group of smaller bodies. Planet surfaces are artistically rendered, not photographic textures.</p></article><article class="panel"><h3 data-i="sources">Sources</h3><p data-i="sourceText">Mean radii and planetary characteristics are based on NASA fact sheets. Introductory history is adapted from NASA's Solar System overview and individual planet pages.</p><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA Planetary Fact Sheets ↗</a><a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener">NASA Solar System ↗</a><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">NASA Sun Fact Sheet ↗</a></article></div></section>
 </main>
