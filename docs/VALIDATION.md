@@ -41,3 +41,9 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 
 - All 54 syntax/module/HTML checks and 12 automated tests passed.
 - Tests verify explicit 12-hour AM/PM formatting in English and Bengali, including 02:45 AM vs PM, midnight (12:00 AM), noon (12:00 PM), and the calendar snapshot time and accessible date-time label.
+
+## Version 2.3.2
+- 55 files passed syntax/module and HTML asset checks; all 13 automated tests passed.
+- Local SIL OFL Noto Sans and Noto Sans Bengali fonts share the same CSS sizes and line metrics; all four font assets are bundled.
+- Desktop hosted preview (1348px viewport) verified the counter at 53px, header at 78px, stable navigation and language controls, Moon toolbar and visualization dimensions, 30 calendar days and no horizontal overflow in either language.
+- Switching both directions using the visible language controls preserved the Moon heading position within 1px. Longer translations may still wrap naturally. Mobile responsive rules are included; no actual mobile browser test was performed.

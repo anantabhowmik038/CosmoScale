@@ -2,7 +2,7 @@
 
 An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, and track lunar phases.
 
-**Current export:** v2.3.1 (Live Moon Tracker, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.3.2 (Live Moon Tracker, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
@@ -133,3 +133,7 @@ The app includes additional per-body and history source links. As the owner, cho
 
 ### v2.3.1
 - Show explicit AM/PM in all Moon date-time summaries, calendar accessibility labels, and event times, in English and Bengali.
+
+### v2.3.2
+- Consistent English/Bengali typography with local Noto Sans and Noto Sans Bengali fonts (SIL OFL 1.1, see src/assets/fonts/OFL.txt).
+- Shared counter sizing, stable header and Moon toolbar grids, and scroll-anchor preservation when switching languages. Longer translated descriptions can still wrap naturally.
