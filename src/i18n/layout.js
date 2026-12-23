@@ -3,7 +3,7 @@
 const BLOCKS = [
   'main > section','.section-intro','.section-title','.workspace','.atlas','#detail',
   '.galaxy-workspace','.gal-distance-panel','#galaxyCards','.galaxy-future','.galaxy-sources',
-  '.moon-toolbar','.moon-grid','.moon-calendar-panel','.science-grid','.site-footer',
+  '.moon-toolbar','.moon-grid','.moon-calendar-panel','.sun-toolbar','.sun-grid','.sun-calendar-panel','.science-grid','.site-footer',
 ].join(',');
 
 export function visibleAnchor(blocks, referenceY) {
