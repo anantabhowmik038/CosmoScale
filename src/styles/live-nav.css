@@ -1,0 +1,38 @@
+/* The emoji and translated labels stay still; only the live indicator pulses. */
+.nav nav .live-nav {
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  min-width:0;padding:7px 7px;border:1px solid var(--live-border);
+  border-radius:20px;color:var(--live-text);background:var(--live-bg);
+  box-shadow:0 0 10px var(--live-halo);font-weight:700;line-height:1.3;
+}
+.nav nav .moon-nav {
+  --live-dot:#8ff7ba;--live-halo:#8ff7ba12;--live-ring:#8ff7ba55;
+  --live-text:#b9f5de;--live-bg:#16332d;--live-border:#397665;
+  --live-hover:#e3fff0;--live-hover-bg:#214b3d;--live-hover-border:#75d9a5;
+}
+.nav nav .sun-nav {
+  --live-dot:#fbc478;--live-halo:#fbc47812;--live-ring:#fbc47855;
+  --live-text:#f5d19c;--live-bg:#39291d;--live-border:#6a4a2a;
+  --live-hover:#fff0ce;--live-hover-bg:#50351c;--live-hover-border:#d49e5f;
+}
+.nav nav .live-nav::before {
+  content:"";display:inline-block;flex:none;width:8px;height:8px;
+  border-radius:50%;background:var(--live-dot);
+  animation:live-nav-breathe 2.5s ease-in-out infinite;
+}
+.live-nav-emoji{flex:none;line-height:1;font-size:1em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.live-nav-label{min-width:0;overflow-wrap:anywhere;text-align:center}
+.nav nav .live-nav:hover,.nav nav .live-nav:focus-visible{
+  color:var(--live-hover);background:var(--live-hover-bg);border-color:var(--live-hover-border);
+}
+@keyframes live-nav-breathe {
+  0%,100%{opacity:.58;box-shadow:0 0 3px var(--live-dot),0 0 0 0 var(--live-ring)}
+  50%{opacity:1;box-shadow:0 0 10px var(--live-dot),0 0 0 5px var(--live-halo)}
+}
+@media(max-width:650px){
+  .nav nav .live-nav{padding:5px 4px;gap:4px}
+  .nav nav .live-nav::before{width:7px;height:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav nav .live-nav::before{animation:none;opacity:1;box-shadow:0 0 6px var(--live-dot)}
+}
