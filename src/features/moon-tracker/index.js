@@ -38,6 +38,9 @@ export function createMoonTracker({clock=()=>new Date(),schedule=true}={}){
     $('moonWhen').textContent=dt(date,{dateStyle:'full',timeStyle:'short',hour12:true});
     $('moonPhase').textContent=PHASES[phase.index][lang];
     $('moonDescription').textContent=PHASES[phase.index][lang==='bn'?'descBn':'descEn'];
+    $('moonCycleAngle').textContent = new Intl.NumberFormat(lang === 'bn' ? 'bn-BD' : 'en-US', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    }).format(phase.angle) + '°';
     if (phase.index === 4) {
       $('moonTrend').textContent = tr('fullTrend');
     } else if (phase.index === 0) {
