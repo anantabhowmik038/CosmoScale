@@ -6,10 +6,11 @@
 <title>CosmoScale — Solar System Explorer</title>
 <link rel="stylesheet" href="./src/styles/base.css">
 <link rel="stylesheet" href="./src/styles/galaxies.css">
+<link rel="stylesheet" href="./src/styles/moon.css">
 <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
+<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#moon" data-m="nav">Live Moon</a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
 <main>
 <section id="compare" class="hero">
 <div class="section-intro"><div class="eyebrow"><span class="live-dot"></span><span data-i="eyebrow">THE SOLAR SYSTEM, IN PERSPECTIVE</span></div><h1 data-i="head">How big is our <em>solar system?</em></h1><p data-i="sub">Choose two worlds. See the difference in size, and discover how many smaller worlds equal the volume of a larger one.</p></div>
@@ -49,7 +50,37 @@
 <div class="panel galaxy-future"><div class="future-icon" aria-hidden="true">✦</div><div><h3 data-g="futureTitle">Will they ever collide?</h3><p data-g="future">The two galaxies are approaching each other, but a merger is not certain. A 2025 NASA/Hubble analysis found roughly an even chance of a collision within the next 10 billion years.</p><a href="https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" target="_blank" rel="noopener" data-g="futureSource">Read the 2025 Hubble study summary</a></div></div>
 <div class="galaxy-sources"><strong data-g="sourceHead">Galaxy sources:</strong> <a href="https://science.nasa.gov/photojournal/amazing-andromeda-galaxy/" target="_blank" rel="noopener">NASA Galaxy Evolution Explorer + Spitzer (2006)</a> <a href="https://science.nasa.gov/missions/hubble/hubble-zooms-into-the-rosy-tendrils-of-andromeda/" target="_blank" rel="noopener">NASA Hubble (2024)</a> <a href="https://science.nasa.gov/photojournal/fade-to-red/" target="_blank" rel="noopener">NASA Spitzer (star count)</a> <a href="https://blog.sciencemuseum.org.uk/updating-stars-and-observing-the-andromeda-galaxy/" target="_blank" rel="noopener">Science Museum (history)</a></div>
 </section>
+<section id="moon" class="moon-section">
+  <div class="section-title"><div><div class="eyebrow" data-m="kicker">OUR NEAREST COSMIC NEIGHBOR</div><h2 data-m="title">Live Moon Tracker</h2><p data-m="intro">Explore the Moon as its illuminated face changes throughout the lunar cycle.</p></div><span class="moon-status" id="moonStatus">Live · updates every minute</span></div>
+  <div class="moon-toolbar panel">
+    <div class="moon-field"><label for="moonDate" data-m="date">Choose a date</label><input id="moonDate" type="date" min="2000-01-01" max="2100-12-31" required></div>
+    <div class="moon-field moon-time-field"><label for="moonTime" data-m="time">Choose a time</label><input id="moonTime" type="time" step="60" required></div>
+    <div class="moon-field"><label for="moonLocation" data-m="location">Observation city · Bangladesh</label><select id="moonLocation"><option value="dhaka">Dhaka</option></select></div>
+    <button type="button" id="moonLive" data-m="today">Back to live</button>
+    <p data-m="dateHelp">Bangladesh time (UTC+6). Choose a date or time to preview; return to live for the current moment.</p>
+  </div>
+  <div class="moon-grid">
+    <article class="panel moon-visual">
+      <div class="moon-visual-top"><span><span class="scene-dot"></span> <span data-m="view">Calculated Moon appearance</span></span><time id="moonWhen"></time></div>
+      <div class="moon-stage"><canvas id="moonCanvas" width="640" height="640" role="img" aria-label="Calculated Moon appearance"></canvas></div>
+      <div class="moon-phase-label"><span id="moonTrend"></span><h3 id="moonPhase"></h3><p id="moonDescription"></p></div>
+    </article>
+    <aside class="panel moon-stats">
+      <div class="moon-light"><span data-m="illum">Illuminated</span><strong id="moonIllum"></strong><div class="moon-progress"><div id="moonIllumBar"></div></div></div>
+      <div class="moon-stat-grid">
+        <div class="moon-stat"><span data-m="distance">Earth–Moon distance</span><strong id="moonDistance"></strong></div>
+        <div class="moon-stat"><span data-m="age">Lunar age</span><strong id="moonAge"></strong></div>
+        <div class="moon-stat"><span data-m="rise">Moonrise</span><strong id="moonRise"></strong></div>
+        <div class="moon-stat"><span data-m="set">Moonset</span><strong id="moonSet"></strong></div>
+      </div>
+      <p class="moon-muted" data-m="eventNote">Rise and set on the selected date · Bangladesh time · ideal horizon</p>
+      <h3 data-m="next">Upcoming primary phases</h3><div id="moonUpcoming" class="moon-upcoming"></div>
+    </aside>
+  </div>
+  <article class="panel moon-calendar-panel"><h3 data-m="calendar">30-day lunar calendar</h3><div class="moon-calendar-caption"><p data-m="calDesc">Select any day to explore its Moon phase.</p><p id="moonCalendarTime">Daily snapshots</p></div><div id="moonCalendar" class="moon-calendar"></div></article>
+  <div class="moon-method"><p data-m="note">North-up, mean lunar face; modeled illumination, not a live photograph. City affects rise and set times, not the displayed orientation. Weather and terrain are not included.</p><p data-m="method">Primary phase labels apply within 6° of their exact longitude; event times below show the precise calculated moments.</p><div><strong data-m="source">Scientific data &amp; imagery</strong> · <a href="https://github.com/cosinekitty/astronomy" rel="noopener" target="_blank" data-m="model">Astronomy Engine (MIT)</a> · <a href="https://svs.gsfc.nasa.gov/4720/" rel="noopener" target="_blank" data-m="map">NASA/LROC lunar color map</a> · <a href="https://science.nasa.gov/moon/daily-moon-guide/" rel="noopener" target="_blank" data-m="guide">NASA Daily Moon Guide</a></div></div>
+</section>
 <section id="science" class="science-section"><div class="section-title"><div><div class="eyebrow" data-i="scienceKicker">BEHIND THE MODEL</div><h2 data-i="scienceHead">The science of scale</h2></div></div><div class="science-grid"><article class="panel"><h3 data-i="formulaHead">Volume changes cubically</h3><div class="formula">V = (4/3)πr³</div><p data-i="formulaText">For two approximately spherical bodies, their volume ratio is the cube of their mean radius ratio. The diameter ratio is simply the radius ratio.</p><div class="formula small">V₁ / V₂ = (r₁ / r₂)³</div></article><article class="panel"><h3 data-i="interpretHead">How to read the simulation</h3><p data-i="interpretText">The larger body is automatically the container in volume mode. The rising counter represents equivalent volume, not a count of physically packed planets. At large ratios, a visible sphere represents a group of smaller bodies. Planet surfaces are artistically rendered, not photographic textures.</p></article><article class="panel"><h3 data-i="sources">Sources</h3><p data-i="sourceText">Mean radii and planetary characteristics are based on NASA fact sheets. Introductory history is adapted from NASA's Solar System overview and individual planet pages.</p><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA Planetary Fact Sheets ↗</a><a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener">NASA Solar System ↗</a><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">NASA Sun Fact Sheet ↗</a></article></div></section>
 </main>
-<footer><a class="brand" href="#compare">Cosmo<span class="accent">Scale</span></a><span data-i="footer">A journey through our cosmic neighborhood.</span><a href="#compare" data-i="back">Back to top ↑</a></footer>
+<footer class="site-footer" id="footer"><a class="brand" href="#compare">Cosmo<span class="accent">Scale</span></a><span class="footer-tagline" data-i="footer">A journey through our cosmic neighborhood.</span><a class="footer-back" href="#compare" data-i="back">Back to top ↑</a><p class="footer-copyright" data-i="copyright">© 2026 Ananta Bhowmik. All rights reserved.</p></footer>
 </body></html>
