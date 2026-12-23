@@ -2,7 +2,7 @@
 
 An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, track lunar phases, and explore daily sunrise and sunset times in Bangladesh.
 
-**Current export:** v2.4.0 (Live Sun and Moon Trackers, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.4.1 (Live Sun and Moon Trackers, retaining the Saturn ring-clipping fix). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
@@ -149,3 +149,8 @@ The app includes additional per-body and history source links. As the owner, cho
 - Eight division-center city presets: existing five Moon locations plus Barishal, Rangpur and Mymensingh. Coordinates for the added cities are documented in `src/data/sun/locations.js`.
 - Solar image: NASA/SDO 304 Å archived extreme-ultraviolet observation, 22 February 2024. False color, original JPEG included locally. See [image credit](src/data/sun/IMAGE_CREDIT.md) and [NASA source](https://svs.gsfc.nasa.gov/14535/).
 - The Sun and Moon trackers share the existing fixed-Bangladesh-time helper functions; the lunar logic and results are unchanged.
+
+### v2.4.1 — Live navigation
+- Matched Moon and Sun navigation cues with gentle 2.5-second green and amber pulses, respectively, and stationary Moon and Sun emoji.
+- Emoji remain in both languages; translation updates affect only the labels. Reduced-motion preference disables the pulse.
+- Equal live navigation slots and two-row navigation on narrow screens keep both links accessible.

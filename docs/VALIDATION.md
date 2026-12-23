@@ -58,3 +58,9 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 - Image is a locally bundled archived NASA/SDO 304 Å extreme-ultraviolet observation (22 February 2024), presented in false color; it is not AI-generated or a live photograph.
 - Mobile responsive CSS is included; actual mobile viewport browser testing was not performed.
 - Calculation times are approximate for an ideal horizon and city-center coordinates, not a guarantee of observed sunrise/sunset at a particular building or site.
+
+## Version 2.4.1 — Live navigation
+- All 61 syntax/module/HTML checks and all 21 automated tests passed.
+- Browser preview verified English and Bengali labels and fixed emoji, distinct green/amber dot colors, and the shared 2.5-second animation. Desktop header size and both live link rectangles were identical across languages.
+- Narrow-width embedded browser previews at 320px, 390px and 480px visually verified both languages; at 320px labels wrap onto two readable lines without clipping. No physical mobile-device test was performed.
+- Reduced-motion fallback is covered by the markup/CSS regression test. Moon and Sun astronomical calculations and calendars are unchanged.
