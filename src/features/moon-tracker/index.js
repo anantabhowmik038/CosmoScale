@@ -10,6 +10,12 @@ export function createMoonTracker({clock=()=>new Date(),schedule=true}={}){
   const locale=()=>document.documentElement.lang==='bn'?'bn':'en';
   const tr=(k)=>M[locale()][k];
   const fmt=(n,d=0)=>new Intl.NumberFormat(locale()==='bn'?'bn-BD':'en-US',{maximumFractionDigits:d}).format(n);
+  const illumination = fraction => {
+    const percent = fraction * 100;
+    if (percent >= 99.95 && percent < 100) return '>' + fmt(99.9, 1) + '%';
+    if (percent > 0 && percent < 0.05) return '<' + fmt(0.1, 1) + '%';
+    return fmt(percent, 1) + '%';
+  };
   // Keep displayed times in a consistent 12-hour format with explicit AM/PM.
   // Native date/time selection and astronomy calculations still use 24-hour values.
   const dt=(date,opts)=>new Intl.DateTimeFormat(locale()==='bn'?'bn-BD':'en-GB',{timeZone:TIME_ZONE,...opts})
@@ -33,20 +39,18 @@ export function createMoonTracker({clock=()=>new Date(),schedule=true}={}){
     $('moonPhase').textContent=PHASES[phase.index][lang];
     $('moonDescription').textContent=PHASES[phase.index][lang==='bn'?'descBn':'descEn'];
     if (phase.index === 4) {
-  $('moonTrend').textContent = tr('fullTrend');
-} else if (phase.index === 0) {
-  $('moonTrend').textContent = tr('newTrend');
-} else {
-  $('moonTrend').textContent = phase.waxing
-    ? tr('waxing')
-    : tr('waning');
-}
-    $('moonIllum').textContent=fmt(phase.fraction*100,1)+'%';
+      $('moonTrend').textContent = tr('fullTrend');
+    } else if (phase.index === 0) {
+      $('moonTrend').textContent = tr('newTrend');
+    } else {
+      $('moonTrend').textContent = phase.waxing ? tr('waxing') : tr('waning');
+    }
+    $('moonIllum').textContent=illumination(phase.fraction);
     $('moonDistance').textContent=fmt(phase.distance)+' '+tr('km');
     $('moonAge').textContent=(phase.age===null?'—':fmt(phase.age,1)+' '+tr('days'));
     $('moonRise').textContent=time(phase.rise);$('moonSet').textContent=time(phase.set);
     $('moonIllumBar').style.width=(100*phase.fraction)+'%';
-    canvas.setAttribute('aria-label',PHASES[phase.index][lang]+' · '+fmt(phase.fraction*100,1)+'% '+tr('illum'));
+    canvas.setAttribute('aria-label',PHASES[phase.index][lang]+' · '+illumination(phase.fraction)+' '+tr('illum'));
     drawMoon(canvas,phase,texture);
     $('moonUpcoming').innerHTML=phase.quarters.map(p=>'<div class="moon-event"><span>'+PHASES[p.index][lang]+'</span><strong>'+dt(p.date,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+'</strong></div>').join('');
     // Keep the calendar anchored when a day is selected. Each daily snapshot
@@ -57,7 +61,7 @@ export function createMoonTracker({clock=()=>new Date(),schedule=true}={}){
       calendar=calendarFrom(calendarKey,30,calendarTime);
     }
     $('moonCalendarTime').textContent=tr('calendarTime')+' '+time(localDateTime(calendarKey,calendarTime));
-    $('moonCalendar').innerHTML=calendar.map((p,i)=>'<button type="button" class="moon-day'+(p.key===key?' selected':'')+'" data-date="'+p.key+'" aria-pressed="'+(p.key===key)+'" aria-label="'+dt(p.date,{dateStyle:'full',timeStyle:'short',hour12:true})+' · '+PHASES[p.index][lang]+' · '+fmt(p.fraction*100,1)+'%"><time datetime="'+p.key+'">'+dt(p.date,{day:'numeric',month:'short'})+'</time><canvas width="60" height="60" aria-hidden="true" id="moonDay'+i+'"></canvas><small>'+fmt(p.fraction*100)+'%</small></button>').join('');
+    $('moonCalendar').innerHTML=calendar.map((p,i)=>'<button type="button" class="moon-day'+(p.key===key?' selected':'')+'" data-date="'+p.key+'" aria-pressed="'+(p.key===key)+'" aria-label="'+dt(p.date,{dateStyle:'full',timeStyle:'short',hour12:true})+' · '+PHASES[p.index][lang]+' · '+illumination(p.fraction).replace('<', '&lt;')+'"><time datetime="'+p.key+'">'+dt(p.date,{day:'numeric',month:'short'})+'</time><canvas width="60" height="60" aria-hidden="true" id="moonDay'+i+'"></canvas><small>'+illumination(p.fraction).replace('<', '&lt;')+'</small></button>').join('');
     calendar.forEach((p,i)=>drawMoon($('moonDay'+i),p));
   }
   function selectPreview(key,at,resetCalendar=false){
