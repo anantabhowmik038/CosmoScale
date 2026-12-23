@@ -22,7 +22,7 @@ export function installMockDOM({width=850,height=460}={}) {
     scrollIntoView(){}
   }
   const elements=new Map();
-  const get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id)};
+  const get=id=>{if(!elements.has(id)){const e=new Element();if(id.startsWith('moonDay')){e.width=60;e.height=60}if(id==='moonCanvas'){e.width=640;e.height=640}elements.set(id,e)}return elements.get(id)};
   const translations=['nav','headline','scale','equal','variation','future','mw','m31'].map(key=>{const e=new Element();e.dataset.g=key;return e});
   const solarTranslations=['head','navCompare','brandSub','bodyCount'].map(key=>{const e=new Element();e.dataset.i=key;return e});
   const doc={
