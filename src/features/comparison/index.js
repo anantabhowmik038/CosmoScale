@@ -5,9 +5,10 @@ import { lang, t, name, num, ratioText } from '../../i18n/index.js';
 import { rings, drawPlanet, thumb } from '../planet-renderer/index.js';
 import { sizeLayout, volumeRadius } from './layout.js';
 import { compareBodies } from './math.js';
+import { diameterMeasurement, drawDiameterRuler } from './measurement.js';
 
 export function createComparison() {
-let a='earth', b='jupiter', mode='volume', p=0, running=false, speed=1, last=0, frame=0;
+let a='earth', b='jupiter', mode='volume', p=0, running=false, speed=1, last=null, frame=0;
 const reduced = reducedMotion();
 const pair = () => compareBodies(byId(a), byId(b));
 let width=0,height=0,dpr=1,canvas=$('#scene'),ctx=canvas.getContext('2d'),points=[],count=0,stars=[],pointRadius=.08;
@@ -31,12 +32,56 @@ function drawVolume(){const {big,small,vr}=pair(),x=width*.5,y=height*.55,r=volu
  // At the initial state, identify the small body as a separate reference sphere.
  if(p===0){const sr=Math.min(r*.16,Math.max(8,r/(vr**(1/3))));drawPlanet(ctx,small,x-r*.85,y-r*.83,sr,false,true);ctx.strokeStyle='#a9c2f577';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x-r*.85,y-r*.83+sr+3);ctx.quadraticCurveTo(x-r*.64,y-r*.62,x-r*.44,y-r*.50);ctx.stroke();ctx.setLineDash([])}
 }
-function drawSize(){const {x:a,y:b}=pair(),{cy,diam,r1,r2,x1,x2}=sizeLayout(width,height,a,b);$('#canvasNote').textContent=Math.min(r1,r2)<3?t('zoom'):t('scaleNote');for(const [body,x,r] of [[a,x1,r1],[b,x2,r2]]){drawPlanet(ctx,body,x,cy,r,true);if(r<3){ctx.strokeStyle='#b0c8fb';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,cy,7,0,Math.PI*2);ctx.stroke();drawPlanet(ctx,body,x,cy,r,false,false)}ctx.strokeStyle='#7f9bc655';ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(x-r,cy+r+9);ctx.lineTo(x+r,cy+r+9);ctx.stroke();ctx.setLineDash([])}ctx.strokeStyle='#54709a44';ctx.beginPath();ctx.moveTo(width*.07,cy+diam/2+17);ctx.lineTo(width*.93,cy+diam/2+17);ctx.stroke()}
+function drawSize(){
+  const {x:a,y:b}=pair(),{cy,diam,r1,r2,x1,x2}=sizeLayout(width,height,a,b);
+  const measurement=diameterMeasurement(r1,r2,p),active=running||p>0;
+  $('#canvasNote').textContent=Math.min(r1,r2)<3?t('zoom'):t('scaleNote');
+  for(const [body,x,r] of [[a,x1,r1],[b,x2,r2]]){
+    drawPlanet(ctx,body,x,cy,r,true);
+    if(r<3){
+      ctx.strokeStyle='#b0c8fb';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,cy,7,0,Math.PI*2);ctx.stroke();
+      drawPlanet(ctx,body,x,cy,r,false,false);
+    }
+    drawDiameterRuler(ctx,x,cy+r+9,r,measurement,active);
+  }
+  ctx.strokeStyle='#54709a44';ctx.lineWidth=1;ctx.beginPath();
+  ctx.moveTo(width*.07,cy+diam/2+17);ctx.lineTo(width*.93,cy+diam/2+17);ctx.stroke();
+}
 function draw(){if(!width||!height)return;background();mode==='volume'?drawVolume():drawSize()}
-function stop(){running=false;if(frame)cancelAnimationFrame(frame);frame=0}
-function loop(ts){if(!running)return;if(last)p=clamp(p+(ts-last)/8000*speed,0,1);last=ts;updateProgress();draw();if(p<1){frame=requestAnimationFrame(loop)}else{stop();updateProgress()}}
-function start(){if(mode==='size')return;if(p>=1)p=0;running=true;last=0;updateProgress();frame=requestAnimationFrame(loop)}
-function updateProgress(){let {vr,small,big,dr}=pair();$('#progress').value=Math.round(p*1000);$('#pct').textContent=num(Math.round(p*100))+'%';$('#counter').textContent=mode==='size'?ratioText(dr)+'×':num(vr*p,vr<100?2:0);$('#counterUnit').textContent=mode==='size'?t('diameterRatio').toLowerCase():name(small)+' · '+t('equivalent');$('#playIcon').textContent=running?'Ⅱ':p>=1?'↻':'▶';$('#playLabel').textContent=t(running?'pause':p>=1?'replay':p>0?'resume':'start');$('#play').disabled=mode==='size';$('#reset').disabled=mode==='size';$('#progress').disabled=mode==='size';$('#speed').disabled=mode==='size';$('#play').style.opacity=mode==='size'?'.45':'1'}
+function stop(){
+  running=false;last=null;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;
+}
+function loop(ts){
+  if(!running)return;
+  frame=0;
+  if(last!==null)p=clamp(p+(ts-last)/8000*speed,0,1);
+  last=ts;
+  if(p>=1)stop();
+  updateProgress();draw();
+  if(running)frame=requestAnimationFrame(loop);
+}
+function start(){
+  if(running)return;
+  if(p>=1)p=0;
+  running=true;last=null;updateProgress();draw();
+  frame=requestAnimationFrame(loop);
+}
+function updateProgress(){
+  const {vr,small,dr}=pair();
+  const sizeMode=mode==='size',active=running||p>0;
+  $('#progress').value=Math.round(p*1000);
+  const percent=num(Math.round(p*100))+'%';
+  $('#pct').textContent=percent;
+  $('#progress').setAttribute('aria-valuetext',percent);
+  $('#counter').textContent=sizeMode?ratioText(dr)+'×':num(vr*p,vr<100?2:0);
+  $('#counterUnit').textContent=sizeMode
+    ? (active?t('measuredDiameters').replace('{value}',ratioText(dr*p)).replace('{total}',ratioText(dr)).replace('{body}',name(small)):t('diameterRatio').toLowerCase())
+    : name(small)+' · '+t('equivalent');
+  $('#playIcon').textContent=running?'Ⅱ':p>=1?'↻':'▶';
+  $('#playLabel').textContent=t(running?'pause':p>=1?'replay':p>0?'resume':'start');
+}
 function renderCompare(reset=true){if(reset){stop();p=0;buildPoints()}const {x,y,big,small,dr,vr}=pair();thumb($('#thumbA'),x);thumb($('#thumbB'),y);
  $('#ratio').textContent=ratioText(vr)+'×';$('#ratio').classList.toggle('long-ratio',vr>=100000);$('#diamRatio').textContent=ratioText(dr)+'×';
  $('#ratioText').textContent=lang==='en'?name(big)+' has '+ratioText(vr)+' times the volume of '+name(small)+'.':name(big)+'-এর আয়তন '+name(small)+'-এর '+ratioText(vr)+' গুণ।';
@@ -44,6 +89,9 @@ function renderCompare(reset=true){if(reset){stop();p=0;buildPoints()}const {x,y
  $('#diameters').innerHTML=[x,y].map(o=>`<div><span>${name(o)}</span><b>${num(o.r*2)} ${t('km')}</b></div>`).join('');
  $('#stageHeading').textContent=mode==='volume'?(lang==='en'?name(small)+' volume in '+name(big):name(big)+'-এর আয়তনে '+name(small)):name(x)+'  /  '+name(y);
  $('#sceneMode').textContent=t(mode==='volume'?'volumeView':'sizeView');
+ $('#reset').setAttribute('title',t('resetAnimation'));$('#reset').setAttribute('aria-label',t('resetAnimation'));
+ $('#progress').setAttribute('aria-label',t('simulationProgress'));$('#speed').setAttribute('aria-label',t('animationSpeed'));
+ $('#scene').setAttribute('aria-label',t(mode==='volume'?'volumeCanvas':'sizeCanvas'));
  $('#stageLabels').innerHTML=mode==='volume'?`<div><strong>${name(big)}</strong><small>${t('large')} · ${num(big.r*2)} ${t('km')}</small></div>`:[x,y].map(o=>`<div><strong>${name(o)}</strong><small>${num(o.r*2)} ${t('km')}</small></div>`).join('');
  $('#canvasNote').textContent=mode==='volume'?(vr===1?t('same'):t('represent')):((width*.37/dr<6)?t('zoom'):t('scaleNote'));
  $('#volume').classList.toggle('selected',mode==='volume');$('#volume').setAttribute('aria-pressed',mode==='volume');$('#size').classList.toggle('selected',mode==='size');$('#size').setAttribute('aria-pressed',mode==='size');
@@ -64,7 +112,7 @@ function seek(value) {
 }
 $('#planetA').addEventListener('change',e=>compare(e.target.value,b));$('#planetB').addEventListener('change',e=>compare(a,e.target.value));$('#swap').addEventListener('click',()=>compare(b,a));
 $('#volume').addEventListener('click',()=>setMode('volume'));$('#size').addEventListener('click',()=>setMode('size'));
-$('#play').addEventListener('click',()=>{if(running){stop();updateProgress()}else start()});$('#reset').addEventListener('click',()=>{stop();p=0;updateProgress();draw()});$('#progress').addEventListener('input',e=>{stop();p=Number(e.target.value)/1000;updateProgress();draw()});$('#speed').addEventListener('change',e=>{speed=Number(e.target.value)});
+$('#play').addEventListener('click',()=>{if(running){stop();updateProgress();draw()}else start()});$('#reset').addEventListener('click',()=>seek(0));$('#progress').addEventListener('input',e=>seek(Number(e.target.value)/1000));$('#speed').addEventListener('change',e=>{speed=Number(e.target.value)});
 new ResizeObserver(resize).observe(canvas.parentElement);
 buildPoints(); renderOptions(); renderCompare(false); resize();
 if(!reduced)start();
