@@ -33,7 +33,7 @@ export default {
   "formulaHead": "Volume changes cubically",
   "formulaText": "For two approximately spherical bodies, their volume ratio is the cube of their mean radius ratio. The diameter ratio is simply the radius ratio.",
   "interpretHead": "How to read the simulation",
-  "interpretText": "The larger body is automatically the container in volume mode. The rising counter represents equivalent volume, not a count of physically packed planets. At large ratios, a visible sphere represents a group of smaller bodies. Planet surfaces are artistically rendered, not photographic textures. In Size scale, Start sweeps a diameter ruler across the bodies. Each visible tick represents one smaller-body diameter; closely spaced ticks are omitted. The true size ratio does not change.",
+  "interpretText": "The larger body is automatically the container in volume mode. The rising counter represents equivalent volume, not a count of physically packed planets. At large ratios, a visible sphere represents a group of smaller bodies. Earth uses the archived NASA Apollo 17 photograph when available; the other planetary surfaces are artistic renderings. In Size scale, Start sweeps a diameter ruler across the bodies. Each visible tick represents one smaller-body diameter; closely spaced ticks are omitted. The true size ratio does not change.",
   "sources": "Sources",
   "sourceText": "Mean radii and planetary characteristics are based on NASA fact sheets. Introductory history is adapted from NASA’s Solar System overview and individual planet pages.",
   "footer": "A journey through our cosmic neighborhood.",
