@@ -115,3 +115,42 @@ test('Play, pause, resume, seek, reset, speed and replay work in both modes',asy
   approx(cmp.getState().p,0);assert(!cmp.getState().running);
   click('play');cmp.setMode('volume');approx(cmp.getState().p,0);assert(!cmp.getState().running);
 });
+
+test('Earth photo asset, source and graceful failed-load fallback',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const {EARTH_PHOTO,preloadEarthPhoto,earthPhotoReady,drawEarthPhoto}=await import('../src/features/planet-renderer/earth-photo.js');
+  const jpeg=await readFile(new URL(EARTH_PHOTO.url));
+  assert.deepEqual([...jpeg.subarray(0,3)],[255,216,255]);
+  assert(jpeg.length>100000 && EARTH_PHOTO.source.startsWith('https://science.nasa.gov/'));
+  assert(!earthPhotoReady());
+  class FailedImage{set src(value){this.onerror()}}
+  assert.equal(await preloadEarthPhoto(FailedImage),false);
+  assert.equal(drawEarthPhoto({},10,10,5),false);
+  class StalledImage{set src(value){}}
+  assert.equal(await preloadEarthPhoto(StalledImage,5),false);
+  assert(!earthPhotoReady());
+});
+
+test('Shared renderer draws the real Earth photo at the exact requested radius',async()=>{
+  const {EARTH_PHOTO,preloadEarthPhoto,earthPhotoReady}=await import('../src/features/planet-renderer/earth-photo.js');
+  const {drawPlanet,thumb}=await import('../src/features/planet-renderer/index.js');
+  let loaded=0;
+  class LoadedImage{
+    naturalWidth=1200;naturalHeight=1200;
+    set src(value){assert.equal(value,EARTH_PHOTO.url);loaded++;queueMicrotask(()=>this.onload?.())}
+  }
+  assert.deepEqual(await Promise.all([preloadEarthPhoto(LoadedImage),preloadEarthPhoto(LoadedImage)]),[true,true]);
+  assert.equal(loaded,1);
+  assert(earthPhotoReady());
+  let arcs=[],images=[],saves=0,restores=0;
+  const ctx={save(){saves++},restore(){restores++},beginPath(){},clip(){},arc(...args){arcs.push(args)},drawImage(...args){images.push(args)},clearRect(){}};
+  for(const radius of [.5,12,100,220]){
+    drawPlanet(ctx,byId('earth'),300,250,radius);
+    assert.deepEqual(arcs.at(-1).slice(0,3),[300,250,radius]);
+    assert.deepEqual(images.at(-1).slice(-4),[300-radius,250-radius,2*radius,2*radius]);
+    assert(images.at(-1)[0] instanceof LoadedImage);
+  }
+  thumb({width:60,getContext:()=>ctx},byId('earth'));
+  assert.deepEqual(arcs.at(-1).slice(0,3),[30,30,60*.42]);
+  assert.equal(saves,restores);
+});
