@@ -1,0 +1,51 @@
+/* Standalone Cosmic Explorer subsection, preserving the shared dark theme. */
+.bh-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bh-card{border:1px solid #2d3850;border-radius:13px;background:#0f1523;min-width:0;overflow:hidden}
+.bh-photo{background:#080609;display:flex;justify-content:center;align-items:center;border-bottom:1px solid #2d2633;min-width:0}
+.bh-photo img{display:block;width:min(100%,360px);aspect-ratio:1;object-fit:cover}
+.bh-card-content{padding:18px}
+.bh-accent,.bh-release{color:#a7b6d0;font-size:12px;line-height:1.5}
+.bh-card-content h4{font-size:clamp(19px,2vw,26px);margin:3px 0 2px;color:#eef0fa}
+.bh-card-content p{font-size:13px;color:#b5c3da;line-height:1.7}
+.bh-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bh-stats dd{font-size:clamp(12px,1.18vw,17px);line-height:1.5;color:#ffd3a2}
+.bh-credit{font-size:12px;line-height:1.6;color:#abb9ce}
+.bh-credit strong,.bh-credit a{color:#edcfaf}
+.bh-photo-note{margin:9px 0 16px}
+.bh-comparison,.bh-lab{margin-bottom:14px}
+.bh-compare-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(130px,.8fr)}
+.bh-ratio{border-color:#5d4435;background:linear-gradient(135deg,#2b2030,#211920)}
+.bh-ratio strong{color:#ffc88b}
+.bh-bars{display:grid;gap:12px;margin:19px 0 7px}
+.bh-bar-row{min-width:0}
+.bh-bar-row>div:first-child{display:flex;justify-content:space-between;gap:10px;color:#c5d3ee;font-size:13px;margin-bottom:5px;align-items:baseline}
+.bh-bar-row strong,.bh-bar-row span{min-width:0;overflow-wrap:anywhere}
+.bh-bar-row>div:first-child span{text-align:right}
+.bh-track{height:9px;background:#273145}
+.bh-track .bh-fill{border-radius:0}
+.bh-track .bh-fill-first{background:linear-gradient(90deg,#c16832,#ffb86d)}
+.bh-track .bh-fill-second{background:linear-gradient(90deg,#a54326,#ffe0a1)}
+.bh-track .bh-fill-reference{background:linear-gradient(90deg,#658ada,#bcd3ff)}
+.bh-lab-intro{font-size:13px;color:var(--muted);margin:-9px 0 16px;line-height:1.6}
+.bh-lab-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.bh-lab-controls,.bh-lab-results{min-width:0}
+.bh-label{display:block;color:#b6c5dd;font-size:13px;font-weight:650;margin:4px 0 6px}
+.bh-number{width:100%;min-height:44px;border:1px solid #354663;border-radius:8px;background:#121b2b;color:#f1f3fa;font:inherit;padding:8px 12px}
+.bh-number[aria-invalid=true]{border-color:#ff888c}
+.bh-error{color:#ffb2b6;font-size:12px;min-height:1.5em;margin:3px 0 12px}
+.bh-slider{width:100%;accent-color:#fbb076;margin:7px 0}
+.bh-slider-labels{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#9eacc6;margin-bottom:14px}
+.bh-presets button{overflow-wrap:anywhere}
+.bh-formula{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.bh-formula span{background:#0b1120;border:1px solid #2a3852;border-radius:7px;padding:9px 12px;font-weight:650;color:#e0c2a0;font-size:15px}
+.bh-primary-result{margin:0 0 12px;border-color:#694b39;background:linear-gradient(135deg,#33242f,#151b2d)}
+.bh-primary-result output{color:#ffcea2}
+.bh-reference-ratio{color:#e9d1ab;font-size:14px;font-weight:650;overflow-wrap:anywhere;margin:8px 0}
+.bh-model-note{border-top:1px solid #2e3a50;padding-top:13px;margin-top:16px}
+.bh-concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bh-concept-grid>div{border:1px solid #2d3a51;border-radius:9px;padding:14px;background:#0e1523;min-width:0}
+.bh-concept-grid h5{font-size:14px;color:#f4d0ab;margin:0 0 6px}
+.bh-concept-grid p{font-size:13px;line-height:1.7;color:#b5c3da;margin:0}
+@media(max-width:900px){.bh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-stats>div:last-child{grid-column:1/-1}}
+@media(max-width:700px){.bh-catalog,.bh-lab-grid,.bh-concept-grid{grid-template-columns:1fr}.bh-compare-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.bh-ratio{grid-column:1/-1}.bh-photo img{width:min(100%,300px)}.bh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-lab-grid{gap:18px}}
+@media(max-width:400px){.bh-compare-fields{grid-template-columns:minmax(0,1fr)}.bh-ratio{grid-column:auto}.bh-card-content{padding:14px}.bh-stats dd{font-size:14px}.bh-bar-row>div:first-child{flex-wrap:wrap}}
