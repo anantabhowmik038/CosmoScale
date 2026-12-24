@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { installMockDOM } from './mock-dom.js';
 test('Main entrypoint initializes every feature and updates both language modes',async()=>{
   const dom=installMockDOM();
-  const { comparison, planetExplorer, galaxyExplorer, moonTracker, sunTracker, language } = await import('../src/main.js');
-  assert(comparison&&planetExplorer&&galaxyExplorer&&moonTracker&&sunTracker);
+  const { comparison, planetExplorer, galaxyExplorer, moonTracker, sunTracker, cosmicExplorer, language } = await import('../src/main.js');
+  assert(comparison&&planetExplorer&&galaxyExplorer&&moonTracker&&sunTracker&&cosmicExplorer);
   assert.equal(dom.get('galRatio').textContent,'2.6×');
   language('bn');dom.mutation();
   assert.equal(dom.doc.documentElement.lang,'bn');
@@ -15,6 +15,8 @@ test('Main entrypoint initializes every feature and updates both language modes'
   assert(dom.get('galaxyCards').innerHTML.includes('Andromeda'));
   assert(dom.get('sunRise').textContent);
   assert(dom.get('sunCalendar').innerHTML.includes('data-sun-date'));
+  assert(dom.get('nebulaCards').innerHTML.includes('Orion Nebula'));
+  assert(dom.get('gravityRows').innerHTML.includes('Earth'));
   sunTracker.dispose();
   moonTracker.dispose();
 });
