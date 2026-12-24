@@ -10,6 +10,7 @@ export default {
   ],
   "period": 4331,
   "mass": 1898.13,
+  "gravity": 23.1,
   "color": "#e3b89a",
   "history": [
     "Visible to ancient observers. Galileo’s discovery of four large moons in 1610 challenged the idea that everything revolves around Earth. NASA’s Juno spacecraft reached Jupiter in 2016.",

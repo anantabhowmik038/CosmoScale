@@ -10,6 +10,7 @@ export default {
   ],
   "period": 88,
   "mass": 0.33,
+  "gravity": 3.7,
   "color": "#b4aaa0",
   "history": [
     "Known since antiquity and named after the swift Roman messenger god. Its small, cratered surface was closely studied by Mariner 10 in the 1970s; MESSENGER orbited it from 2011.",

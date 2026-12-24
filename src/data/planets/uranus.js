@@ -10,6 +10,7 @@ export default {
   ],
   "period": 30589,
   "mass": 86.811,
+  "gravity": 8.7,
   "color": "#97e0dc",
   "history": [
     "Discovered with a telescope by William Herschel in 1781. Voyager 2 visited in 1986, revealing more about its atmosphere, rings and moons.",

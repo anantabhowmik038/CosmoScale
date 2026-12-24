@@ -10,6 +10,7 @@ export default {
   ],
   "period": 10747,
   "mass": 568,
+  "gravity": 9.0,
   "color": "#ddca9b",
   "history": [
     "Known since ancient times. Galileo observed its puzzling appearance in 1610, and Christiaan Huygens identified the ring system in the 1650s. Cassini explored Saturn from 2004 to 2017.",

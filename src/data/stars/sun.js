@@ -10,6 +10,7 @@ export default {
   ],
   "period": null,
   "mass": 1988500,
+  "gravity": 274.0,
   "color": "#ffb44d",
   "history": [
     "Formed roughly 4.6 billion years ago from collapsing gas and dust. Ancient cultures observed the Sun; modern astronomy established that it is the star at the center of our solar system. It shines through nuclear fusion.",

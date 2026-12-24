@@ -10,6 +10,7 @@ export default {
   ],
   "period": 365.2,
   "mass": 5.9722,
+  "gravity": 9.8,
   "color": "#6eb7f2",
   "history": [
     "Formed around 4.5 billion years ago. Copernicus’s 1543 work helped establish Earth as a planet orbiting the Sun. In the space age, satellites transformed our understanding of its oceans, atmosphere and climate.",

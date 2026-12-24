@@ -10,6 +10,7 @@ export default {
   ],
   "period": 224.7,
   "mass": 4.867,
+  "gravity": 8.9,
   "color": "#e5bb78",
   "history": [
     "Known to ancient astronomers as a bright morning or evening star. Named for the Roman goddess of love. The Soviet Venera missions made historic landings and returned images from its surface.",

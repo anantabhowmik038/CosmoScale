@@ -10,6 +10,7 @@ export default {
   ],
   "period": 59800,
   "mass": 102.4,
+  "gravity": 11.0,
   "color": "#6697e6",
   "history": [
     "Mathematical predictions led Johann Gottfried Galle to identify Neptune in 1846. Voyager 2 flew past it in 1989, providing detailed views of its atmosphere and moons.",

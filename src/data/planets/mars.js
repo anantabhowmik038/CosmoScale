@@ -10,6 +10,7 @@ export default {
   ],
   "period": 687,
   "mass": 0.642,
+  "gravity": 3.7,
   "color": "#d68053",
   "history": [
     "Recognized since antiquity and named after the Roman god of war. Mariner 4 flew past Mars in 1965. Viking landers arrived in 1976, and later rovers have explored its ancient geology.",
