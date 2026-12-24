@@ -7,8 +7,10 @@ import { createGalaxyExplorer } from './features/galaxy-explorer/index.js';
 import { createMoonTracker } from './features/moon-tracker/index.js';
 import { createSunTracker } from './features/sun-tracker/index.js';
 import { createCosmicExplorer } from './features/cosmic/index.js';
+import { preloadEarthPhoto } from './features/planet-renderer/earth-photo.js';
 
 // Initialize the features once. Language changes redraw each feature's UI.
+await preloadEarthPhoto();
 setLanguage(lang);
 export const comparison = createComparison();
 export const planetExplorer = createPlanetExplorer(comparison);
