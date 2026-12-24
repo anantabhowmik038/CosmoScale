@@ -1,0 +1,115 @@
+/* Cosmic Explorer shares the original dark theme and bilingual layout. */
+.cosmic-section{max-width:1540px;margin:auto;padding:55px 5% 30px;min-width:0;scroll-margin-top:90px}
+.cosmic-section .section-title{margin-bottom:17px}
+.cosmic-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
+.cosmic-jumps a{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid #2c3e60;border-radius:8px;background:#121c2f;color:#b2c8f5;font-size:14px;text-decoration:none}
+.cosmic-jumps a:hover,.cosmic-jumps a:focus-visible{border-color:#84a7ff;color:#f0f5ff}
+.cosmic-block{scroll-margin-top:90px;margin-bottom:34px;min-width:0}
+.cosmic-heading{margin:0 0 13px}
+.cosmic-heading h3{margin:0 0 4px;font-size:clamp(20px,2.1vw,29px);letter-spacing:-.35px}
+.cosmic-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.cosmic-dual{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:stretch}
+.cosmic-panel{padding:20px;min-width:0;overflow:hidden}
+.cosmic-panel h4{font-size:18px;margin:0 0 15px}
+.cosmic-form{display:grid;align-items:end;gap:10px;min-width:0}
+.unit-fields{grid-template-columns:minmax(76px,.65fr) minmax(0,1fr) auto minmax(0,1fr)}
+.route-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,.8fr)}
+.gravity-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cosmic-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#b3c0d8;min-width:0}
+.cosmic-form select,.cosmic-form input,.light-speed select{min-width:0;width:100%;min-height:42px;background:#121b2b;color:var(--text);border:1px solid #334463;border-radius:7px;padding:8px 9px;font:inherit}
+.cosmic-panel button{min-height:38px;border:1px solid #334463;border-radius:7px;background:#17233a;color:#cfdef8;padding:7px 11px;font-size:13px;font-weight:650;cursor:pointer}
+.cosmic-panel button:hover:not(:disabled),.cosmic-panel button:focus-visible{border-color:#7c9ee6;background:#233553;color:#f3f7ff}
+.cosmic-panel button:disabled{opacity:.45;cursor:not-allowed}
+.cosmic-form .cosmic-icon-btn{min-height:42px}
+.cosmic-panel button.cosmic-primary{color:#111b2e;background:#adc2ff;border-color:#adc2ff;font-weight:700}
+.cosmic-panel button.cosmic-primary:hover{color:#0b1429;background:#d2dfff}
+.cosmic-result{border:1px solid #40567d;border-radius:12px;background:linear-gradient(135deg,#1c2b47,#121c2d);padding:17px;margin:15px 0;min-width:0}
+.cosmic-result small,.light-mid>small,.nebula-ratio small{display:block;color:#9fb0ca;font-size:12px}
+.cosmic-result output,.light-mid output{display:block;font-size:clamp(22px,2.2vw,33px);font-weight:700;color:#b6caff;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:5px 0}
+.cosmic-result p{font-size:13px;color:#bdcbe3;margin:5px 0 0;overflow-wrap:anywhere}
+.cosmic-muted{color:var(--muted);font-size:12px;line-height:1.6;margin:12px 0 0}
+.cosmic-accent{color:#9db9f7}
+.cosmic-presets{display:flex;flex-wrap:wrap;gap:6px}
+.cosmic-reference>div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #252e41;color:#b4c2d9;font-size:13px}
+.cosmic-reference span{min-width:0;overflow-wrap:anywhere}
+.cosmic-reference small{color:#8296b6;font-size:11px}
+.cosmic-reference b{color:#e0e9fb;text-align:right;overflow-wrap:anywhere}
+.cosmic-sources{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:13px;font-size:12px}
+.cosmic-sources a,.route-basis a,.hierarchy-text a{color:#a2baff;text-decoration:none}
+.cosmic-sources a:hover,.route-basis a:hover,.hierarchy-text a:hover{text-decoration:underline}
+.route-basis{align-self:center;display:grid;gap:4px;color:#9fb0ca;font-size:12px;min-width:0}
+.light-stage{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,150px);gap:10px;align-items:center;text-align:center;padding:25px 18px;margin:18px 0 10px;border:1px solid #263a5b;border-radius:12px;background:radial-gradient(ellipse at center,#1c2f50,#080e1c 70%);min-width:0;overflow:hidden}
+.light-endpoint{display:grid;justify-items:center;align-content:center;min-width:0;gap:3px;font-size:14px}
+.light-endpoint canvas{display:block;max-width:100%;height:auto}
+.light-endpoint strong{overflow-wrap:anywhere}
+.light-mid{min-width:0}
+.light-mid output{margin:4px 0 17px}
+.light-track{position:relative;height:6px;border-radius:10px;background:#37485e;margin:10px 8px}
+.light-track #lightBeam{position:absolute;left:0;top:0;height:100%;border-radius:10px;width:0;background:linear-gradient(90deg,#9470dd,#e9c67f)}
+.light-track #lightPhoton{position:absolute;left:0;top:50%;width:12px;height:12px;border-radius:50%;background:#fff0bf;box-shadow:0 0 13px #ffd36e,0 0 4px #fff;transform:translate(-50%,-50%)}
+.light-track-labels{display:flex;justify-content:space-between;gap:4px;color:#9faec6;font-size:11px}
+#lightDistance{display:block;color:#dce9fb;font-size:15px;font-weight:650;margin-top:12px;overflow-wrap:anywhere}
+.light-elapsed{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b0bfd5;font-size:13px;margin:12px 0}
+.light-elapsed strong{color:#efd5a3}
+.light-playback{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
+.light-timeline{flex:1;min-width:110px;display:grid;gap:4px;font-size:11px;color:var(--muted)}
+.light-timeline input{width:100%;min-width:0;accent-color:#acc2ff}
+.light-speed{font-size:11px;display:grid;gap:2px;color:var(--muted);min-width:76px}
+.light-speed select{min-height:36px}
+.hierarchy-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.hierarchy-steps button{min-width:0;overflow-wrap:anywhere}
+.hierarchy-steps button.selected{background:#283e67;border-color:#7799e1;color:#f3f7ff}
+.hierarchy-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:center}
+.hierarchy-art{border:1px solid #2b3b58;border-radius:10px;overflow:hidden;background:#0a101e}
+.hierarchy-art canvas{width:100%;height:auto;display:block}
+.hierarchy-art small{display:block;text-align:center;padding:7px;color:#a5b3cc;font-size:11px;border-top:1px solid #263651}
+.hierarchy-text h4{margin:3px 0 9px;font-size:24px}
+.hierarchy-text .hierarchy-fact{font-size:17px;color:#b7ccff}
+.hierarchy-text p{font-size:14px;color:#b5c2d8;line-height:1.7}
+.hierarchy-controls{display:flex;gap:8px;margin:12px 0 0}
+.nebula-ratio{border:1px solid #354b71;border-radius:9px;background:#142339;padding:9px 12px;min-width:0;overflow-wrap:anywhere}
+.nebula-ratio strong{display:block;font-size:25px;color:#b8caff}
+.nebula-bars{display:grid;gap:11px;margin:19px 0 7px}
+.nebula-bar-row>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline;color:#c5d3ee;font-size:13px;margin-bottom:4px}
+.cosmic-track{height:8px;border-radius:6px;background:#22314b;position:relative;overflow:hidden;min-width:0}
+.cosmic-track span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#6083d7,#bcd4ff)}
+.nebula-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:17px}
+.nebula-photo-card{background:#0c1321;border:1px solid #2a3853;border-radius:11px;overflow:hidden;min-width:0}
+.nebula-photo-card>img{width:100%;height:clamp(180px,27vw,320px);display:block;object-fit:contain;background:#060911}
+.nebula-photo-copy{padding:17px}
+.nebula-photo-copy h4{margin:3px 0 5px;font-size:23px}
+.nebula-photo-copy>p{font-size:13px;color:#b5c3da;line-height:1.6;margin:10px 0}
+.nebula-photo-copy>p.cosmic-muted{color:#9eacc6;font-size:12px}
+.cosmic-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.cosmic-pair>div{border:1px solid #2e3c58;border-radius:8px;padding:9px;min-width:0}
+.cosmic-pair dt{font-size:11px;color:#9eacc6}
+.cosmic-pair dd{font-size:16px;font-weight:700;color:#c2d5ff;margin:4px 0 0;overflow-wrap:anywhere}
+.nebula-basis,.nebula-credit{display:block;color:#97a6c1;line-height:1.5;font-size:11px;margin:6px 0}
+.gravity-table-heading{display:grid;grid-template-columns:1fr 1fr 64px;gap:8px;padding:0 0 6px;border-bottom:1px solid #2d3850;color:#9fadc3;font-size:11px}
+.gravity-table-heading span:nth-child(2),.gravity-table-heading span:nth-child(3){text-align:right}
+.gravity-row{display:grid;grid-template-columns:minmax(65px,.8fr) minmax(30px,1fr) minmax(74px,.7fr) 59px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #283348;font-size:13px}
+.gravity-row>span{overflow-wrap:anywhere}
+.gravity-row b,.gravity-row small{text-align:right;font-variant-numeric:tabular-nums}
+.gravity-row small{color:#aabfe5}
+.gravity-force{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:baseline;color:#b4c3dc;font-size:14px;padding:12px;border:1px solid #2f3f5d;border-radius:8px}
+.gravity-force strong{color:#d2e3ff;font-size:21px}
+.gravity-force p:empty{display:none}
+.detail .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.detail .fact{min-width:0}
+.detail .fact b,.detail .fact small{overflow-wrap:anywhere}
+@media(max-width:1250px){.cosmic-section{padding-inline:3%}}
+@media(max-width:1200px){.cosmic-section,.cosmic-block{scroll-margin-top:145px}}
+@media(max-width:900px){.cosmic-dual,.hierarchy-grid{grid-template-columns:minmax(0,1fr)}.hierarchy-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.detail .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .cosmic-section{padding:35px 12px 15px}.cosmic-section,.cosmic-block{scroll-margin-top:190px}
+ .cosmic-panel{padding:14px}.cosmic-block{margin-bottom:25px}
+ .route-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.route-fields .route-basis,.route-fields .nebula-ratio{grid-column:1/-1}
+ .unit-fields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.unit-fields label:first-child{grid-column:1/-1}
+ .light-stage{grid-template-columns:minmax(0,70px) minmax(0,1fr) minmax(0,70px);gap:4px;padding:14px 5px}
+ .light-endpoint{font-size:11px}.light-mid output{font-size:18px}.light-mid>small,#lightDistance{font-size:11px}
+ .nebula-cards{grid-template-columns:minmax(0,1fr)}.nebula-photo-card>img{height:auto;max-height:310px;object-fit:contain}
+ .cosmic-jumps{gap:5px;margin-bottom:24px}.cosmic-jumps a{font-size:12px;padding:7px 9px}
+ .gravity-row{grid-template-columns:minmax(57px,.8fr) minmax(23px,1fr) 75px 46px;gap:5px;font-size:12px}
+ .gravity-table-heading{grid-template-columns:1fr 1fr 46px}
+}
+@media(max-width:380px){.cosmic-result output{font-size:20px}.light-stage{grid-template-columns:48px minmax(0,1fr) 48px}.light-mid output{font-size:16px}}

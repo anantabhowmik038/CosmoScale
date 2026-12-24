@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the solar system and compare planets in interactive scale and volume simulations, in English and Bangla. Explore galaxies, lunar phases, and daily sunrise and sunset times in Bangladesh.">
+<meta name="description" content="Explore the solar system and compare planets in interactive scale and volume simulations, in English and Bangla. Explore galaxies, cosmic units, light travel, nebulae, gravity, lunar phases, and daily sunrise and sunset times in Bangladesh.">
 <title>CosmoScale — Solar System Explorer</title>
 <link rel="stylesheet" href="./src/styles/base.css">
 <link rel="stylesheet" href="./src/styles/galaxies.css">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./src/styles/bilingual.css">
 <link rel="stylesheet" href="./src/styles/sun.css">
 <link rel="stylesheet" href="./src/styles/live-nav.css">
+<link rel="stylesheet" href="./src/styles/cosmic.css">
 <link rel="preload" href="./src/assets/fonts/NotoSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSansBengali-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -19,7 +20,7 @@
 <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#moon" class="live-nav moon-nav"><span class="live-nav-emoji" aria-hidden="true">🌙</span><span class="live-nav-label" data-m="nav">Live Moon</span></a><a href="#sun" class="live-nav sun-nav"><span class="live-nav-emoji" aria-hidden="true">☀️</span><span class="live-nav-label" data-s="nav">Live Sun</span></a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
+<header class="header"><div class="nav"><a class="brand" href="#compare" aria-label="CosmoScale"><span class="logo"><i></i><b></b></span><span>Cosmo<span class="accent">Scale</span><small data-i="brandSub">SOLAR SYSTEM EXPLORER</small></span></a><nav><a href="#compare" data-i="navCompare" class="active">Compare</a><a href="#explore" data-i="navExplore">Explore planets</a><a href="#galaxies" data-g="nav">Galaxies</a><a href="#cosmic" data-i="navCosmic">Cosmic Explorer</a><a href="#moon" class="live-nav moon-nav"><span class="live-nav-emoji" aria-hidden="true">🌙</span><span class="live-nav-label" data-m="nav">Live Moon</span></a><a href="#sun" class="live-nav sun-nav"><span class="live-nav-emoji" aria-hidden="true">☀️</span><span class="live-nav-label" data-s="nav">Live Sun</span></a><a href="#science" data-i="navScience">Science</a></nav><div class="lang" aria-label="Language"><button id="en" class="selected" aria-pressed="true">EN</button><button id="bn" aria-pressed="false">বাংলা</button></div></div></header>
 <main>
 <section id="compare" class="hero">
 <div class="section-intro"><div class="eyebrow"><span class="live-dot"></span><span data-i="eyebrow">THE SOLAR SYSTEM, IN PERSPECTIVE</span></div><h1 data-i="head">How big is our <em>solar system?</em></h1><p data-i="sub">Choose two worlds. See the difference in size, and discover how many smaller worlds equal the volume of a larger one.</p></div>
@@ -59,6 +60,72 @@
 <div class="panel galaxy-future"><div class="future-icon" aria-hidden="true">✦</div><div><h3 data-g="futureTitle">Will they ever collide?</h3><p data-g="future">The two galaxies are approaching each other, but a merger is not certain. A 2025 NASA/Hubble analysis found roughly an even chance of a collision within the next 10 billion years.</p><a href="https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" target="_blank" rel="noopener" data-g="futureSource">Read the 2025 Hubble study summary</a></div></div>
 <div class="galaxy-sources"><strong data-g="sourceHead">Galaxy sources:</strong> <a href="https://science.nasa.gov/photojournal/amazing-andromeda-galaxy/" target="_blank" rel="noopener">NASA Galaxy Evolution Explorer + Spitzer (2006)</a> <a href="https://science.nasa.gov/missions/hubble/hubble-zooms-into-the-rosy-tendrils-of-andromeda/" target="_blank" rel="noopener">NASA Hubble (2024)</a> <a href="https://science.nasa.gov/photojournal/fade-to-red/" target="_blank" rel="noopener">NASA Spitzer (star count)</a> <a href="https://blog.sciencemuseum.org.uk/updating-stars-and-observing-the-andromeda-galaxy/" target="_blank" rel="noopener">Science Museum (history)</a></div>
 </section>
+<section id="cosmic" class="cosmic-section">
+  <div class="section-title"><div><h2 data-i="cosmicTitle">Cosmic Explorer</h2><p data-i="cosmicIntro">Explore the units, light travel times and structures that explain the scale of space.</p></div></div>
+  <div class="cosmic-jumps" role="navigation" aria-label="Cosmic Explorer sections">
+    <a href="#cosmic-units" data-i="cosmicUnits">Distance units</a><a href="#cosmic-light" data-i="cosmicLight">Light travel</a><a href="#cosmic-hierarchy" data-i="cosmicHierarchy">Cosmic hierarchy</a><a href="#cosmic-nebulae" data-i="cosmicNebula">Nebulae</a><a href="#cosmic-gravity" data-i="cosmicGravity">Gravity</a>
+  </div>
+
+  <div id="cosmic-units" class="cosmic-block">
+    <div class="cosmic-heading"><h3 data-i="cosmicUnits">Distance units</h3><p data-i="unitsIntro">Light-years measure distance, not time. Convert between astronomical distance units.</p></div>
+    <div class="cosmic-dual">
+      <article class="panel cosmic-panel">
+        <h4 data-i="unitsConverter">Unit converter</h4>
+        <div class="cosmic-form unit-fields"><label><span data-i="cosmicAmount">Amount</span><input id="unitAmount" type="number" min="0" step="any" value="1" inputmode="decimal"></label><label><span data-i="cosmicFrom">From</span><select id="unitFrom"></select></label><button type="button" id="unitSwap" class="cosmic-icon-btn" data-i="cosmicSwap">Swap</button><label><span data-i="cosmicTo">To</span><select id="unitTo"></select></label></div>
+        <div class="cosmic-result"><small data-i="cosmicConverted">Converted distance</small><output id="unitResult" aria-live="polite">9,460,730,472,581 km</output><p id="unitEquation"></p></div>
+        <div class="cosmic-presets"><button type="button" id="unitLyPreset">1 ly → km</button><button type="button" id="unitAuPreset">1 AU → lm</button><button type="button" id="unitPcPreset">1 pc → ly</button></div>
+        <p class="cosmic-muted" data-i="unitsNote">The light-year uses a Julian year of 365.25 days. Calculations use the speed of light in vacuum.</p>
+      </article>
+      <article class="panel cosmic-panel"><h4 data-i="unitsReference">Unit reference</h4><div id="unitReference" class="cosmic-reference"></div><div class="cosmic-sources"><a href="https://physics.nist.gov/cuu/Constants/Value/c.html" target="_blank" rel="noopener">NIST · c</a><a href="https://science.nasa.gov/universe/glossary-3/a-g/" target="_blank" rel="noopener">NASA · AU</a><a href="https://science.nasa.gov/exoplanets/what-is-a-light-year/" target="_blank" rel="noopener">NASA · Light-year</a><a href="https://science.nasa.gov/universe/glossary/" target="_blank" rel="noopener">NASA · Parsec</a></div></article>
+    </div>
+  </div>
+
+  <div id="cosmic-light" class="cosmic-block">
+    <div class="cosmic-heading"><h3 data-i="cosmicLight">Light Travel Simulator</h3><p data-i="lightIntro">Follow a light signal between two destinations at their reference separation.</p></div>
+    <article class="panel cosmic-panel">
+      <div class="cosmic-form route-fields"><label><span data-i="cosmicFrom">From</span><select id="lightFrom"></select></label><button type="button" id="lightSwap" class="cosmic-icon-btn" data-i="cosmicSwap">Swap</button><label><span data-i="cosmicTo">To</span><select id="lightTo"></select></label><div class="route-basis"><small id="lightBasis"></small><a id="lightSource" href="https://science.nasa.gov/exoplanets/what-is-a-light-year/" target="_blank" rel="noopener" data-i="cosmicSource">Source</a></div></div>
+      <div class="light-stage">
+        <div class="light-endpoint"><canvas id="lightFromArt" width="150" height="150" aria-hidden="true"></canvas><strong id="lightFromName">Sun</strong></div>
+        <div class="light-mid"><small data-i="lightTravelTime">One-way light time</small><output id="lightTime">8 min 19 sec</output><div class="light-track"><span id="lightBeam"></span><span id="lightPhoton"></span></div><div class="light-track-labels"><span>0</span><span id="lightStatus" data-i="lightReady">Ready</span><span>c</span></div><span id="lightDistance"></span><small id="lightDistanceAlt"></small></div>
+        <div class="light-endpoint"><canvas id="lightToArt" width="150" height="150" aria-hidden="true"></canvas><strong id="lightToName">Earth</strong></div>
+      </div>
+      <div class="light-elapsed"><span data-i="lightElapsedLabel">Simulated elapsed time</span><strong id="lightElapsed">0 sec</strong></div>
+      <div class="light-playback"><button id="lightPlay" type="button" class="cosmic-primary" data-i="start">Start simulation</button><button id="lightReset" type="button" data-i="resetAnimation">Reset animation</button><label class="light-timeline"><span id="lightPercent">0%</span><input id="lightProgress" type="range" min="0" max="1000" value="0" aria-label="Simulation progress"></label><label class="light-speed"><span data-i="animationSpeed">Animation speed</span><select id="lightSpeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+      <p class="cosmic-muted" data-i="lightNote">Schematic, not to scale. At 1× the display takes eight seconds for any route; actual light time is shown above. Mean orbital distances change in reality; these are not live positions or current distances.</p>
+    </article>
+  </div>
+
+  <div id="cosmic-hierarchy" class="cosmic-block">
+    <div class="cosmic-heading"><h3 data-i="cosmicHierarchy">Cosmic hierarchy</h3><p data-i="hierarchyIntro">Explore the structures of the universe from a planet to the observable cosmos.</p></div>
+    <article class="panel cosmic-panel">
+      <div id="hierarchySteps" class="hierarchy-steps"></div>
+      <div class="hierarchy-grid">
+        <div class="hierarchy-art"><canvas id="hierarchyCanvas" width="640" height="300" aria-label="Cosmic scale schematic"></canvas><small data-i="hierarchyDiagram">Illustrative schematic · different scales</small></div>
+        <div class="hierarchy-text"><small id="hierarchyExample" class="cosmic-accent"></small><h4 id="hierarchyName"></h4><strong id="hierarchyFact" class="hierarchy-fact"></strong><p id="hierarchyText"></p><a id="hierarchySource" href="https://science.nasa.gov/universe/galaxies/" target="_blank" rel="noopener" data-i="cosmicSource">Source</a><div class="hierarchy-controls"><button id="hierarchyPrev" type="button" data-i="cosmicPrev">Previous</button><button id="hierarchyNext" type="button" data-i="cosmicNext">Next</button></div></div>
+      </div>
+      <p class="cosmic-muted" data-i="hierarchyNote">There is no fixed number of planets per planetary system or stars per galaxy. A nebula is a cloud of gas and dust, not a standard intermediate level.</p>
+    </article>
+  </div>
+
+  <div id="cosmic-nebulae" class="cosmic-block">
+    <div class="cosmic-heading"><h3 data-i="cosmicNebula">Nebula Explorer</h3><p data-i="nebulaIntro">Compare the estimated widths of four nebulae and explore real telescope observations.</p></div>
+    <article class="panel cosmic-panel">
+      <div class="cosmic-form route-fields"><label><span data-i="first">FIRST BODY</span><select id="nebulaA"></select></label><button type="button" id="nebulaSwap" class="cosmic-icon-btn" data-i="cosmicSwap">Swap</button><label><span data-i="second">SECOND BODY</span><select id="nebulaB"></select></label><div class="nebula-ratio"><small data-i="nebulaRatioLabel">Estimated width ratio</small><strong id="nebulaRatio">~41.67×</strong><small id="nebulaRatioText"></small></div></div>
+      <div id="nebulaBars" class="nebula-bars"></div>
+      <p class="cosmic-muted" data-i="nebulaNote">Bars share a linear scale; photos do not. Gas clouds have diffuse edges, the quoted widths describe different defined regions, and the ratios are approximate. Extremely small bars may be barely visible.</p>
+      <div id="nebulaCards" class="nebula-cards"></div>
+    </article>
+  </div>
+
+  <div id="cosmic-gravity" class="cosmic-block">
+    <div class="cosmic-heading"><h3 data-i="cosmicGravity">Planetary gravity</h3><p data-i="gravityIntro">Compare the gravitational acceleration of each planet and calculate the weight force on an object.</p></div>
+    <div class="cosmic-dual">
+      <article class="panel cosmic-panel"><h4 data-i="gravityChart">Gravity across eight planets</h4><div class="gravity-table-heading"><span data-i="gravityPlanet">Planet</span><span data-i="gravityAcceleration">Acceleration</span><span data-i="gravityEarth">Earth</span></div><div id="gravityRows" class="gravity-rows"></div><p class="cosmic-muted" data-i="gravityNote">Rounded NASA effective acceleration near the equator. Giant planets have no solid surface; their reference is the 1-bar level. Rotation and location affect local gravity.</p><div class="cosmic-sources"><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA Planetary Fact Sheet</a><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html" target="_blank" rel="noopener">NASA Fact Sheet Notes</a></div></article>
+      <article class="panel cosmic-panel"><h4 data-i="gravityCalc">Weight force calculator</h4><div class="cosmic-form gravity-fields"><label><span data-i="gravityBodyLabel">Celestial body</span><select id="gravityBody"></select></label><label><span data-i="gravityMass">Object mass (kg)</span><input id="gravityMass" type="number" min="0" step="any" value="1" inputmode="decimal"></label></div><div class="cosmic-result"><small data-i="gravityAcceleration">Acceleration</small><output id="gravityValue"></output><p id="gravityRelative"></p></div><div class="gravity-force"><span data-i="gravityForce">Weight force (W = mg)</span><strong id="gravityForce"></strong><p id="gravityError" class="cosmic-muted"></p></div><p data-i="gravityMassNote" class="cosmic-muted">Mass stays the same; gravitational weight force changes. The Sun reference is about 274 m/s² near its visible layer.</p><div class="cosmic-sources"><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">NASA Sun Fact Sheet</a></div></article>
+    </div>
+  </div>
+</section>
+
 <section id="moon" class="moon-section">
   <div class="section-title"><div><div class="eyebrow" data-m="kicker">OUR NEAREST COSMIC NEIGHBOR</div><h2 data-m="title">Live Moon Tracker</h2><p data-m="intro">Explore the Moon as its illuminated face changes throughout the lunar cycle.</p></div><span class="moon-status" id="moonStatus">Live · updates every minute</span></div>
   <div class="moon-toolbar panel">

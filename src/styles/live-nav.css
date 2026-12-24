@@ -29,7 +29,7 @@
   0%,100%{opacity:.58;box-shadow:0 0 3px var(--live-dot),0 0 0 0 var(--live-ring)}
   50%{opacity:1;box-shadow:0 0 10px var(--live-dot),0 0 0 5px var(--live-halo)}
 }
-@media(max-width:650px){
+@media(max-width:720px){
   .nav nav .live-nav{padding:5px 4px;gap:4px}
   .nav nav .live-nav::before{width:7px;height:7px}
 }

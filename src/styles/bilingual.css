@@ -39,8 +39,8 @@ html[lang] .stage-head strong {font-size:clamp(33px,4vw,53px);line-height:1.15;l
 .nav .brand {min-width:0;white-space:nowrap}
 .nav .brand small {letter-spacing:1.4px}
 .nav nav {
-  display:grid;grid-template-columns:1fr 1.45fr 1fr 1.3fr 1.3fr 1fr;
-  align-items:stretch;gap:8px;width:100%;max-width:730px;justify-self:center;
+  display:grid;grid-template-columns:.9fr 1.3fr .9fr 1.22fr 1.48fr 1.45fr .75fr;
+  align-items:stretch;gap:8px;width:100%;max-width:840px;justify-self:center;
 }
 .nav nav a {
   display:flex;align-items:center;justify-content:center;text-align:center;
@@ -65,23 +65,24 @@ html[lang] .stage-head strong {font-size:clamp(33px,4vw,53px);line-height:1.15;l
 .galaxy-modes {display:grid;grid-template-columns:1fr 1fr}
 .galaxy-modes button {white-space:normal;min-height:32px;line-height:1.4}
 
-@media(max-width:1150px) {
+@media(max-width:1200px) {
   .nav {height:auto;min-height:78px;grid-template-columns:minmax(0,1fr) 132px;gap:8px 16px;padding-block:10px}
   .nav .brand {grid-column:1;grid-row:1}
   .nav .lang {grid-column:2;grid-row:1}
-  .nav nav {grid-column:1/-1;grid-row:2;order:unset;max-width:760px;border-top:1px solid #1b263c;padding-top:6px}
+  .nav nav {grid-column:1/-1;grid-row:2;order:unset;max-width:900px;border-top:1px solid #1b263c;padding-top:6px}
   .hero,.explore-section,.galaxy-section,.moon-section,.sun-section,.science-section {scroll-margin-top:140px}
   .moon-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:650px) {
+@media(max-width:720px) {
   html[lang] .stage-head strong {font-size:36px}
   .nav {padding:9px 12px;gap:6px 8px;grid-template-columns:minmax(0,1fr) 108px}
   .nav .lang {width:108px}
   .nav .brand {white-space:normal;min-height:48px;align-items:center}
   .nav .brand>span:last-child {min-width:0}
   .nav .brand small {font-size:9px;letter-spacing:.6px;line-height:1.25;min-height:22.5px;overflow-wrap:anywhere}
-  .nav nav {gap:4px 8px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}
-  .nav nav a {min-height:44px;font-size:12px}
+  .nav nav {gap:4px 8px;grid-template-columns:repeat(12,minmax(0,1fr));font-size:12px}
+  .nav nav a {min-height:44px;font-size:12px;grid-column:span 3;overflow-wrap:anywhere}
+  .nav nav a:nth-child(n+5) {grid-column:span 4}
   .hero,.explore-section,.galaxy-section,.moon-section,.sun-section,.science-section {scroll-margin-top:190px}
   .moon-status {min-width:0;max-width:100%}
   .moon-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
