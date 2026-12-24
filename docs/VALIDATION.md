@@ -71,3 +71,11 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 - Playback state tests cover Start, Pause, Resume, Replay, Reset, timeline scrubbing, 0.5×/1×/2×/4× speeds, language changes, and resetting on pair/mode changes, including reduced-motion manual playback.
 - Desktop browser preview verified enabled size controls, Earth/Jupiter measuring sweep and 10.97× final ratio, speed/mode changes, reset, pause and preserved progress across English/Bengali, Saturn in both positions without clipped rings, and continued volume-fill playback. Physical mobile-device testing was not performed.
 - No scientific data, astronomical trackers or shared bilingual navigation styles changed.
+
+## Version 2.5.0 — Cosmic Explorer and planetary gravity
+
+- All 84 JavaScript syntax/relative-module and HTML asset checks passed; all 28 automated tests passed.
+- Verified all 121 ordered unit conversions and round trips, eleven reference light routes and their reversals, simulation playback and reset, six hierarchy levels, all sixteen ordered nebula pairs, valid locally bundled JPEGs with credits, and eight planetary gravity references plus solar gravity and weight-force calculations.
+- Desktop browser preview at 1348 CSS pixels confirmed both languages without horizontal document overflow; the Sun–Earth default, Earth–Moon simulation and replay, hierarchy navigation, Ring/Crab nebula photos and 10× width comparison, and Jupiter's 231 N result for a 10 kg object. Language switching preserved selections and progress.
+- Distance conversions use vacuum light speed and a Julian year. Light routes use reference separations rather than live ephemerides; animation duration is compressed. Nebular boundaries are diffuse, and credited telescope photographs may show only part of the quoted region. Planetary gravity is the rounded NASA equatorial effective acceleration (1-bar reference for giant planets); gravity varies with location, rotation and altitude.
+- Responsive CSS is included; no physical mobile-device test was performed.

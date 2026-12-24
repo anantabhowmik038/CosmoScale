@@ -2,13 +2,14 @@
 
 An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, track lunar phases, and explore daily sunrise and sunset times in Bangladesh.
 
-**Current export:** v2.4.2 (interactive diameter and volume simulations, with Live Sun and Moon Trackers). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.5.0 (Cosmic Explorer with astronomical units, light-time simulation, hierarchy, nebulae and planetary gravity). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
 - Compare any two of the nine solar-system bodies (including the Sun).
 - Relative diameter and volume-equivalence calculations; animated illustrative volume-fill and true-scale diameter-measurement modes.
 - Responsive canvas rendering with ring-aware sizing for Saturn.
+- Bilingual Cosmic Explorer: astronomical unit converter, 11 bidirectional reference light routes, six levels of cosmic structure, four nebula records with real telescope images and approximate linear width comparison, and planetary gravity/weight-force calculations.
 - Explore Planets atlas with English and Bengali histories, facts, diameters, masses and orbital periods.
 - Galaxy Explorer with Milky Way/Andromeda disk-size and distance comparisons, close-up mode, tilt and rotation.
 - Live Moon Tracker with phase, distance, lunar age, city-specific rise/set times and an interactive 30-day calendar.
@@ -37,7 +38,7 @@ npm run check
 npm test
 ```
 
-The five test files run 23 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
+The six test files run 28 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
 
 ## Project structure
 
@@ -56,6 +57,8 @@ cosmoscale/
 │   │   ├── galaxies/         # milky-way.js, andromeda.js, and registry
 │   │   ├── moon/             # Phase records, city presets and NASA/LROC texture
 │   │   ├── sun/              # Solar city presets, real SDO image and credits
+│   │   ├── cosmic/           # Units, light routes, hierarchy, gravity sources
+│   │   ├── nebulae/          # Modular records and credited telescope images
 │   │   └── solar-system.js   # Combined list and lookup
 │   ├── features/
 │   │   ├── comparison/      # Controller, geometry, comparisons
@@ -63,6 +66,7 @@ cosmoscale/
 │   │   ├── planet-renderer/  # Sphere/ring rendering; per-body textures/
 │   │   ├── galaxy-explorer/  # Galaxy UI and seeded 3D particle renderer
 │   │   ├── moon-tracker/     # Lunar calculations, rendering, UI, translations
+│   │   ├── cosmic/           # Units, light, hierarchy, nebulae, gravity modules
 │   │   └── sun-tracker/      # Solar calculations, UI and translations
 │   ├── vendor/astronomy-engine/ # Pinned MIT-licensed ephemeris
 │   ├── i18n/                # English and Bengali UI text, galaxy dictionaries
@@ -160,3 +164,11 @@ The app includes additional per-body and history source links. As the owner, cho
 - Size scale retains the true relative mean diameters while a ruler sweeps across both bodies. The measured count uses the smaller body's diameter as the unit; each resolved tick represents one such diameter, and crowded ticks are omitted rather than magnified. Rings are not part of the measured diameter.
 - The displayed diameter ratio and the right-side scientific values stay constant; only the measuring guide and measured count progress. Volume-fill behavior is unchanged, including automatic playback when reduced motion is not requested.
 - Size scale starts in a static true-scale preview until the user presses Start. Progress and language are independent; changing a body, swapping, or changing visualization resets the animation.
+
+### v2.5.0 — Cosmic Explorer
+- Convert km, light-seconds/minutes/hours/days, AU, light-years, parsecs, kiloparsecs, megaparsecs and gigaparsecs. Defined constants use vacuum light speed, the exact AU and the Julian year. A light-year is distance.
+- Eleven sourced, bidirectional light routes: Sun to all eight planets, Earth to Moon, Proxima Centauri and Andromeda. The eight-second 1× animation is illustrative; one-way reference light times remain scientific values, not live ephemerides.
+- Explore six interactive hierarchy levels from planet through observable universe. A nebula is not a fixed tier, and there is no fixed number of stars per galaxy.
+- Four individually maintained nebula records (Ring, Crab, Orion and Tarantula); real NASA/ESA Hubble and Webb images are bundled with full credits and source links in [IMAGE_CREDITS.md](src/data/nebulae/IMAGE_CREDITS.md). Widths are estimates of differently defined structures, not sharply bounded spheres. Images are not drawn to the width scale; the bars are.
+- Added gravitational acceleration to every solar-system body profile. NASA's comparative planetary fact sheet gives rounded effective gravity near the equator; for giant planets the reference is the 1-bar atmospheric level. Sun reference: 274 m/s². Gravity Lab compares all eight planets and computes object weight force (N) from a specified mass (kg).
+- Existing Moon/Sun calendars, comparison simulations and nebula-free galaxy data are unchanged. All modules initialize in both languages.
