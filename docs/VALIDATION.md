@@ -86,3 +86,11 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 - Automated checks cover JPEG/source metadata, failed and timed-out loading, deduplicated preloading, exact drawing bounds at multiple radii and the thumbnail. All earlier simulation and astronomical tests still pass.
 - Desktop browser at 1348px verified the real Earth photograph in both language modes, the Earth/Venus size comparison (1.05× diameter), both positions, Earth/Jupiter volume-fill animation, Earth atlas/profile and credits, light travel and cosmic hierarchy. All other planet data, textures, layout and astronomical calculations are unchanged. No physical mobile-device test was performed.
 - Photograph is a historical observation of one hemisphere, not a live view or a rotating globe.
+
+## Version 2.6.0 — Black Hole Explorer
+- 93 JavaScript syntax/relative-module and HTML asset checks passed; all 34 automated tests passed.
+- Added two independently sourced bilingual records and locally bundled EHT Collaboration JPEGs, with image source, release date and CC BY 4.0 attribution on each card.
+- Schwarzschild calculations use the IAU nominal solar gravitational parameter and vacuum light speed. Tests verify radius and diameter, kilometre/AU conversion, all four ordered catalog comparisons (including equal pairs), 1,625× diameter ratio for the rounded masses, logarithmic slider bounds, presets, reference sizes, invalid inputs and preserved choices in both languages. The result is a non-rotating, uncharged reference model, not a measured diameter or an image of the event horizon itself.
+- Desktop browser preview at 1348 CSS pixels verified both images loaded, the swapping of the two selections, the 10 solar mass result (approximately 59.065 km diameter), Earth orbit reference, invalid input validation, and Bengali/English state retention. No horizontal document overflow was observed in either language.
+- Black hole panels retain their wrapper elements during translation to cooperate with the existing language scroll-anchor helper; longer translated text can still change the layout height. Responsive CSS is included, but physical mobile-device testing was not performed.
+- No live data service, backend, API key or dependency installation is required. Existing comparison, planets, galaxies, Moon, Sun and cosmic calculations remain unchanged.

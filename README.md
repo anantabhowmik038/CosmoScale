@@ -2,13 +2,14 @@
 
 An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, track lunar phases, and explore daily sunrise and sunset times in Bangladesh.
 
-**Current export:** v2.5.1 (Cosmic Explorer with the real Apollo 17 Earth photograph). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.6.0 (Black Hole Explorer). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
 - Compare any two of the nine solar-system bodies (including the Sun).
 - Relative diameter and volume-equivalence calculations; animated illustrative volume-fill and true-scale diameter-measurement modes.
 - Responsive canvas rendering with ring-aware sizing for Saturn. Earth uses the locally bundled [NASA/JSC Apollo 17 Blue Marble photograph](https://science.nasa.gov/resource/the-blue-marble/) (AS17-148-22727, 7 December 1972); the same shared renderer displays it in all planet views and simulations. The photo is historical, not live.
+- Black Hole Explorer: separate Sagittarius A* and M87* records, credited EHT radio images, true linear model horizon comparisons, a logarithmic mass slider and an interactive Schwarzschild horizon calculator.
 - Bilingual Cosmic Explorer: astronomical unit converter, 11 bidirectional reference light routes, six levels of cosmic structure, four nebula records with real telescope images and approximate linear width comparison, and planetary gravity/weight-force calculations.
 - Explore Planets atlas with English and Bengali histories, facts, diameters, masses and orbital periods.
 - Galaxy Explorer with Milky Way/Andromeda disk-size and distance comparisons, close-up mode, tilt and rotation.
@@ -38,7 +39,7 @@ npm run check
 npm test
 ```
 
-The six test files run 30 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
+The seven test files run 34 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
 
 ## Project structure
 
