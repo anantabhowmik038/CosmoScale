@@ -10,12 +10,17 @@ test('Main entrypoint initializes every feature and updates both language modes'
   assert.equal(dom.doc.documentElement.lang,'bn');
   assert(dom.get('atlas').innerHTML.includes('পৃথিবী'));
   assert(dom.get('galaxyCards').innerHTML.includes('অ্যান্ড্রোমেডা'));
+  assert.equal(dom.get('bhNav').textContent,'ব্ল্যাক হোল');
+  assert(dom.get('cosmic-black-holes').innerHTML.includes('স্যাজিটেরিয়াস এ*'));
   language('en');dom.mutation();
   assert.equal(dom.doc.documentElement.lang,'en');
   assert(dom.get('galaxyCards').innerHTML.includes('Andromeda'));
   assert(dom.get('sunRise').textContent);
   assert(dom.get('sunCalendar').innerHTML.includes('data-sun-date'));
   assert(dom.get('nebulaCards').innerHTML.includes('Orion Nebula'));
+  assert(cosmicExplorer.blackHoles);
+  assert(dom.get('cosmic-black-holes').innerHTML.includes('Sagittarius A*'));
+  assert.equal(dom.get('bhNav').textContent,'Black holes');
   assert(dom.get('gravityRows').innerHTML.includes('Earth'));
   sunTracker.dispose();
   moonTracker.dispose();
