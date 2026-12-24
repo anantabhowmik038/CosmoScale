@@ -79,3 +79,10 @@ The galaxy visualization remains an illustrative model rather than a detailed ph
 - Desktop browser preview at 1348 CSS pixels confirmed both languages without horizontal document overflow; the Sun–Earth default, Earth–Moon simulation and replay, hierarchy navigation, Ring/Crab nebula photos and 10× width comparison, and Jupiter's 231 N result for a 10 kg object. Language switching preserved selections and progress.
 - Distance conversions use vacuum light speed and a Julian year. Light routes use reference separations rather than live ephemerides; animation duration is compressed. Nebular boundaries are diffuse, and credited telescope photographs may show only part of the quoted region. Planetary gravity is the rounded NASA equatorial effective acceleration (1-bar reference for giant planets); gravity varies with location, rotation and altitude.
 - Responsive CSS is included; no physical mobile-device test was performed.
+
+## Version 2.5.1 — Photographic Earth
+- All 85 JavaScript/module/HTML asset checks and all 30 automated tests passed.
+- The local NASA/JSC Apollo 17 Blue Marble JPEG (AS17-148-22727, 7 December 1972) loads before the first render. Shared rendering crops the surrounding space and clips to the exact requested circle without changing the comparison geometry. A missing/failed image or four-second timeout preserves the existing procedural fallback.
+- Automated checks cover JPEG/source metadata, failed and timed-out loading, deduplicated preloading, exact drawing bounds at multiple radii and the thumbnail. All earlier simulation and astronomical tests still pass.
+- Desktop browser at 1348px verified the real Earth photograph in both language modes, the Earth/Venus size comparison (1.05× diameter), both positions, Earth/Jupiter volume-fill animation, Earth atlas/profile and credits, light travel and cosmic hierarchy. All other planet data, textures, layout and astronomical calculations are unchanged. No physical mobile-device test was performed.
+- Photograph is a historical observation of one hemisphere, not a live view or a rotating globe.

@@ -2,13 +2,13 @@
 
 An interactive, bilingual astronomy learning website. Compare the eight planets and the Sun, explore their histories, and visualize the Milky Way and Andromeda galaxies, track lunar phases, and explore daily sunrise and sunset times in Bangladesh.
 
-**Current export:** v2.5.0 (Cosmic Explorer with astronomical units, light-time simulation, hierarchy, nebulae and planetary gravity). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
+**Current export:** v2.5.1 (Cosmic Explorer with the real Apollo 17 Earth photograph). This repository is a standalone copy; it does not need or connect to ChatGPT Sites.
 
 ## Features
 
 - Compare any two of the nine solar-system bodies (including the Sun).
 - Relative diameter and volume-equivalence calculations; animated illustrative volume-fill and true-scale diameter-measurement modes.
-- Responsive canvas rendering with ring-aware sizing for Saturn.
+- Responsive canvas rendering with ring-aware sizing for Saturn. Earth uses the locally bundled [NASA/JSC Apollo 17 Blue Marble photograph](https://science.nasa.gov/resource/the-blue-marble/) (AS17-148-22727, 7 December 1972); the same shared renderer displays it in all planet views and simulations. The photo is historical, not live.
 - Bilingual Cosmic Explorer: astronomical unit converter, 11 bidirectional reference light routes, six levels of cosmic structure, four nebula records with real telescope images and approximate linear width comparison, and planetary gravity/weight-force calculations.
 - Explore Planets atlas with English and Bengali histories, facts, diameters, masses and orbital periods.
 - Galaxy Explorer with Milky Way/Andromeda disk-size and distance comparisons, close-up mode, tilt and rotation.
@@ -38,7 +38,7 @@ npm run check
 npm test
 ```
 
-The six test files run 28 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
+The six test files run 30 test cases, including 81 ordered solar-system pairs, 1,458 responsive geometry combinations, Saturn ring bounding checks, mock canvas rendering, galaxy UI interactions, lunar ephemeris, dates, city selection, solar rise/set and seasonal timing, and language switching. CI runs the same checks on GitHub push/PR.
 
 ## Project structure
 
@@ -102,7 +102,7 @@ Optional: GitHub Pages can serve this app from the main branch's root directory 
 
 ## Scientific scope and sources
 
-Planet comparison: diameter ratio = larger mean radius / smaller mean radius. Volume ratio = diameter ratio cubed. Ratios are based on the NASA mean radii stored in the individual data files. The animation represents equivalent volume, *not* literal physical packing of planets. Sphere textures and galaxy particle distributions are artistic illustrations, not photographic textures or a physics-accurate simulation.
+Planet comparison: diameter ratio = larger mean radius / smaller mean radius. Volume ratio = diameter ratio cubed. Ratios are based on the NASA mean radii stored in the individual data files. The animation represents equivalent volume, *not* literal physical packing of planets. Earth uses the archived Apollo 17 photograph when available, with the previous artistic globe as a fallback. Other sphere textures and galaxy particle distributions are artistic illustrations, not photographic textures or a physics-accurate simulation.
 
 Galaxy comparison uses NASA’s 2006 broad stellar disk estimates of 100,000 and 260,000 light-years; other measurements define galaxy edges differently, and the interface explicitly notes a 152,000-light-year alternative for Andromeda. The galaxy comparison panel is intentionally scoped to the Milky Way and Andromeda in this release.
 
