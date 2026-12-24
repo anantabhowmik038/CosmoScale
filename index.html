@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./src/styles/sun.css">
 <link rel="stylesheet" href="./src/styles/live-nav.css">
 <link rel="stylesheet" href="./src/styles/cosmic.css">
+<link rel="stylesheet" href="./src/styles/black-holes.css">
 <link rel="preload" href="./src/assets/fonts/NotoSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="./src/assets/fonts/NotoSansBengali-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -64,7 +65,7 @@
 <section id="cosmic" class="cosmic-section">
   <div class="section-title"><div><h2 data-i="cosmicTitle">Cosmic Explorer</h2><p data-i="cosmicIntro">Explore the units, light travel times and structures that explain the scale of space.</p></div></div>
   <div class="cosmic-jumps" role="navigation" aria-label="Cosmic Explorer sections">
-    <a href="#cosmic-units" data-i="cosmicUnits">Distance units</a><a href="#cosmic-light" data-i="cosmicLight">Light travel</a><a href="#cosmic-hierarchy" data-i="cosmicHierarchy">Cosmic hierarchy</a><a href="#cosmic-nebulae" data-i="cosmicNebula">Nebulae</a><a href="#cosmic-gravity" data-i="cosmicGravity">Gravity</a>
+    <a href="#cosmic-units" data-i="cosmicUnits">Distance units</a><a href="#cosmic-light" data-i="cosmicLight">Light travel</a><a href="#cosmic-hierarchy" data-i="cosmicHierarchy">Cosmic hierarchy</a><a href="#cosmic-nebulae" data-i="cosmicNebula">Nebulae</a><a href="#cosmic-black-holes" id="bhNav">Black holes</a><a href="#cosmic-gravity" data-i="cosmicGravity">Gravity</a>
   </div>
 
   <div id="cosmic-units" class="cosmic-block">
@@ -117,6 +118,8 @@
       <div id="nebulaCards" class="nebula-cards"></div>
     </article>
   </div>
+
+  <div id="cosmic-black-holes" class="cosmic-block"></div>
 
   <div id="cosmic-gravity" class="cosmic-block">
     <div class="cosmic-heading"><h3 data-i="cosmicGravity">Planetary gravity</h3><p data-i="gravityIntro">Compare the gravitational acceleration of each planet and calculate the weight force on an object.</p></div>
